@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 星图 · 好用的 AI，都在这张地图里</title>
+  <meta name="description" content="AI 星图：28 个精选 AI 工具的人工导航。对话、绘图、视频、编程、音频、效率、搜索、设计，一页收好，全部官网直链。" />
+  <meta name="theme-color" content="#FFF7EC" />
+  <meta property="og:title" content="AI 星图 · 好用的 AI，一页收好" />
+  <meta property="og:description" content="28 个精选 AI 工具，8 个分类，0 条广告。不卖课、不套娃，点开就能用。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD43B' stroke='%23182420' stroke-width='4'/%3E%3Cpath d='M32 11l5.8 14.2L52 31l-14.2 5.8L32 51l-5.8-14.2L12 31l14.2-5.8z' fill='%23182420'/%3E%3C/svg%3E" />
+  <style>
+    /* ============ foundations ============ */
+    :root {
+      color-scheme: light;
+      --paper: #fff7ec;
+      --paper-deep: #f7ecd9;
+      --ink: #182420;
+      --muted: #5d685f;
+      --coral: #ff6b4a;
+      --yellow: #ffd43b;
+      --blue: #3d6bff;
+      --mint: #3ee0a0;
+      --pink: #ffb7d5;
+      --line: 2px solid var(--ink);
+      --radius: 18px;
+      --shadow: 5px 5px 0 var(--ink);
+      --coral-deep: #c83a1d;
+      --display: "Arial Black", "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --body: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 104px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(24, 36, 32, 0.075) 0.8px, transparent 0.8px);
+      background-size: 17px 17px;
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    ::selection { background: var(--yellow); color: var(--ink); }
+
+    a { color: inherit; }
+    button { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    [hidden] { display: none !important; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 200;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 10px;
+      font-weight: 800;
+      transform: translateY(-160%);
+      transition: transform 0.18s ease;
+    }
+    .skip-link:focus { transform: translateY(0); outline-color: var(--yellow); }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 21px;
+      padding: 0 5px;
+      border: 1.5px solid rgba(24, 36, 32, 0.3);
+      border-bottom-width: 2.5px;
+      border-radius: 6px;
+      background: #fff;
+      font-family: var(--body);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    /* ============ header ============ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: var(--line);
+      background: rgba(255, 247, 236, 0.9);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: 14px 40px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      flex: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border: var(--line);
+      border-radius: 13px;
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 24px;
+      line-height: 1;
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4), background 0.2s;
+    }
+    .brand:hover .brand-mark { transform: rotate(90deg); background: var(--pink); }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 950;
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+    .brand-sub {
+      font-family: var(--body);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.34em;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .nav a {
+      padding: 8px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.16s ease;
+    }
+    .nav a:hover { background: var(--paper-deep); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .icon-btn,
+    .fav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 14px;
+      border: var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 850;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .icon-btn:hover,
+    .fav-pill:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+      background: var(--yellow);
+    }
+    .icon-btn:active,
+    .fav-pill:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+
+    .icon-btn svg { width: 16px; height: 16px; flex: none; }
+
+    .fav-pill .heart { font-size: 15px; line-height: 1; }
+    .fav-count {
+      display: grid;
+      place-items: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .fav-pill.is-on { background: var(--coral); }
+    .fav-pill.is-on:hover { background: var(--coral); }
+    .fav-pill.is-on .fav-count { background: var(--ink); color: #fff; }
+
+    /* ============ hero ============ */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1.14fr) minmax(330px, 0.86fr);
+      align-items: center;
+      gap: 60px;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: 68px 28px 58px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 34px;
+      right: 7%;
+      width: 92px;
+      height: 92px;
+      border: var(--line);
+      border-radius: 50%;
+      background: var(--mint);
+      opacity: 0.9;
+      z-index: -1;
+    }
+
+    .hero-copy { position: relative; z-index: 2; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      padding: 7px 13px;
+      border: var(--line);
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.04em;
+      transform: rotate(-1.2deg);
+      animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    }
+    .eyebrow .dot {
+      width: 9px;
+      height: 9px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: var(--mint);
+      animation: blink 3.2s ease-in-out infinite;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 24px 0 22px;
+      font-family: var(--display);
+      font-size: clamp(2.9rem, 5.9vw, 5rem);
+      font-weight: 950;
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+      animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) 0.06s both;
+    }
+
+    .mark {
+      position: relative;
+      display: inline-block;
+      padding: 0 0.06em;
+      z-index: 0;
+      white-space: nowrap;
+    }
+    .mark::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: -0.03em;
+      right: -0.05em;
+      top: 0.15em;
+      bottom: 0.04em;
+      border-radius: 10px 14px 8px 12px;
+      background: var(--yellow);
+      transform: rotate(-1.6deg);
+    }
+    .mark::after {
+      content: "";
+      position: absolute;
+      left: 3%;
+      right: 0;
+      bottom: -0.12em;
+      height: 7px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='10' viewBox='0 0 220 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C48 1 108 2 154 5s44 2 64-2' fill='none' stroke='%23FF6B4A' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    }
+
+    .lede {
+      max-width: 550px;
+      margin: 0;
+      color: #3f4b43;
+      font-size: 17px;
+      line-height: 1.8;
+      font-weight: 500;
+      animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) 0.13s both;
+    }
+    .lede strong { color: var(--ink); font-weight: 850; }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+      animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) 0.2s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 52px;
+      padding: 0 22px;
+      border: var(--line);
+      border-radius: 14px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-primary { background: var(--coral); }
+    .btn-primary:hover { background: #ff7d60; }
+    .btn-ghost { background: #fff; }
+    .btn-ghost:hover { background: var(--pink); }
+
+    .hint {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 550;
+      animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) 0.27s both;
+    }
+    .hint kbd { margin: 0 1px; }
+
+    .hero-doodle {
+      position: absolute;
+      left: -100px;
+      bottom: 58px;
+      width: 75px;
+      height: 75px;
+      border: var(--line);
+      border-radius: 52% 48% 40% 60%;
+      background: var(--pink);
+      transform: rotate(18deg);
+      z-index: 0;
+    }
+    .hero-spark {
+      position: absolute;
+      top: 250px;
+      left: 45%;
+      color: var(--coral);
+      font-size: 34px;
+      line-height: 1;
+      transform: rotate(12deg);
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+
+    /* ============ spotlight ============ */
+    .spotlight-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 405px;
+      justify-self: end;
+      animation: spot-in 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 0.16s both;
+    }
+
+    .spotlight-shadow {
+      position: absolute;
+      inset: 16px -10px -14px 18px;
+      border: var(--line);
+      border-radius: 25px;
+      background: var(--ink);
+      transform: rotate(2.6deg);
+    }
+
+    .spotlight {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 396px;
+      padding: 25px;
+      border: 2.5px solid var(--ink);
+      border-radius: 25px;
+      background: var(--spot-bg, var(--yellow));
+      transform: rotate(-1.6deg);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.1), background 0.4s ease;
+    }
+    .spotlight:hover { transform: rotate(0deg) translateY(-4px); }
+
+    .tape {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      width: 116px;
+      height: 29px;
+      border: 1.5px solid rgba(24, 36, 32, 0.28);
+      background: rgba(255, 255, 255, 0.62);
+      transform: translateX(-50%) rotate(-3deg);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+    }
+
+    .spotlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .spotlight-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .spotlight-kicker .date {
+      padding: 2px 6px;
+      border: 1.5px solid rgba(24, 36, 32, 0.5);
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.35);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .shuffle {
+      padding: 5px 9px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .shuffle:hover { background: rgba(255, 255, 255, 0.55); transform: rotate(-2deg); }
+
+    .spotlight-icon {
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      margin-bottom: 15px;
+      border: var(--line);
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: 4px 4px 0 rgba(24, 36, 32, 0.9);
+      font-size: 34px;
+      line-height: 1;
+      transform: rotate(-3deg);
+      transition: transform 0.25s ease;
+    }
+    .spotlight:hover .spotlight-icon { transform: rotate(3deg) scale(1.04); }
+
+    .spotlight-cat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 5px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .spotlight-cat::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: var(--spot-accent, var(--coral));
+    }
+
+    .spotlight-name {
+      margin: 0 0 8px;
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 3.2vw, 2.45rem);
+      font-weight: 950;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+    }
+
+    .spotlight-desc {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 550;
+      color: #2f3a33;
+    }
+
+    .spotlight-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .mini-tag {
+      padding: 3px 8px;
+      border: 1.5px solid rgba(24, 36, 32, 0.55);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .spotlight-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding: 13px 15px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    .spotlight-link span { font-size: 17px; transition: transform 0.15s ease; }
+    .spotlight-link:hover { background: #fff; color: var(--ink); }
+    .spotlight-link:hover span { transform: translate(2px, -2px); }
+
+    .no-ads {
+      position: absolute;
+      right: -20px;
+      bottom: -26px;
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      border: var(--line);
+      border-radius: 50%;
+      background: var(--coral);
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 950;
+      line-height: 1.05;
+      text-align: center;
+      transform: rotate(12deg);
+      box-shadow: 3px 3px 0 var(--ink);
+      z-index: 3;
+    }
+
+    /* ============ ticker ============ */
+    .ticker {
+      overflow: hidden;
+      width: 102%;
+      margin: 4px 0 0 -1%;
+      border-top: var(--line);
+      border-bottom: var(--line);
+      background: var(--ink);
+      color: var(--paper);
+      transform: rotate(-0.7deg);
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 38s linear infinite;
+    }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      flex: none;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 26px;
+      padding: 12px 26px 12px 0;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.19em;
+      white-space: nowrap;
+    }
+    .ticker-item::after { content: "✦"; color: var(--yellow); font-size: 14px; letter-spacing: 0; }
+
+    /* ============ library ============ */
+    .library {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: 78px 28px 0;
+    }
+
+    .library-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .kicker {
+      margin: 0;
+      color: var(--coral-deep);
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .library h2 {
+      max-width: 720px;
+      margin: 9px 0 0;
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      font-weight: 950;
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .lib-note {
+      flex: none;
+      margin: 0 2px 4px 0;
+      padding-right: 12px;
+      border-right: 3px solid var(--yellow);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.65;
+      text-align: right;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 11px;
+      border: var(--line);
+      border-radius: 19px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 320px;
+      height: 49px;
+      padding: 0 12px;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      background: var(--paper);
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-box:focus-within {
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(61, 107, 255, 0.18);
+    }
+    .search-box svg { width: 19px; height: 19px; flex: none; }
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .search-box input::placeholder { color: #626d64; font-weight: 500; }
+    .search-box input::-webkit-search-cancel-button,
+    .search-box input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+    .search-box .kbd-hint { flex: none; }
+    .clear-search {
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      padding: 0;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      flex: none;
+    }
+    .clear-search:hover { background: var(--yellow); }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 49px;
+      padding: 0 15px;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 850;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .tool-btn:hover { background: var(--yellow); transform: translateY(-1px); }
+    .tool-btn.is-on { background: var(--coral); }
+    .tool-btn .count { font-size: 11px; opacity: 0.65; font-weight: 900; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .chip:hover { transform: translateY(-2px); box-shadow: 2px 2px 0 var(--ink); }
+    .chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 3px 3px 0 var(--yellow);
+    }
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--dot, var(--yellow));
+      flex: none;
+    }
+    .chip[aria-pressed="true"] .chip-dot { border-color: var(--paper); }
+    .chip .chip-count { font-size: 10.5px; opacity: 0.58; font-weight: 900; }
+
+    .result-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 30px;
+      margin-bottom: 12px;
+    }
+    .result-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+    .reset-filters {
+      padding: 0;
+      border: 0;
+      border-bottom: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .reset-filters:hover { color: var(--coral); border-color: var(--coral); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid.no-anim .card { animation: none; }
+
+    .card {
+      position: relative;
+      min-width: 0;
+      border: var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: card-in 0.42s cubic-bezier(0.18, 0.75, 0.3, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 34ms);
+    }
+    .card:hover {
+      transform: translate(-2px, -4px);
+      box-shadow: 8px 9px 0 var(--ink);
+    }
+    .card.is-picked {
+      animation: none;
+      transform: translateY(-4px) rotate(-0.35deg);
+      box-shadow: 0 0 0 5px var(--yellow), 8px 9px 0 var(--ink);
+    }
+
+    .card-hit {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 224px;
+      padding: 18px;
+      border-radius: 16px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .card-hit:focus-visible { outline-offset: 2px; }
+    .card-hit:focus-visible .ext { opacity: 1; transform: none; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 52px;
+      margin-bottom: 13px;
+      padding-right: 40px;
+    }
+
+    .card-icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      flex: none;
+      border: var(--line);
+      border-radius: 13px;
+      background: var(--soft, #f1eadc);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 25px;
+      line-height: 1;
+      transform: rotate(-2deg);
+      transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+    }
+    .card:hover .card-icon { transform: rotate(3deg) scale(1.05); }
+
+    .cat-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+    }
+    .cat-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent, var(--muted));
+    }
+
+    .card h3 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 7px;
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 950;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .card .ext {
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 13px;
+      opacity: 0;
+      transform: translate(-3px, 3px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .card:hover .ext { opacity: 1; transform: none; }
+
+    .card p {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 17px;
+    }
+
+    .price {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--soft, #f1eadc);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .open-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      transition: color 0.15s ease;
+    }
+    .card:hover .open-label { color: var(--ink); }
+    .card-hit:focus-visible .open-label { color: var(--ink); }
+
+    .fav-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      padding: 0;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: #fff;
+      color: #7b857c;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    .fav-btn:hover { color: var(--coral); background: #fff5f1; transform: scale(1.08); }
+    .fav-btn.is-fav { background: var(--coral); color: var(--ink); animation: pop 0.28s ease; }
+    .fav-btn.is-fav:hover { background: #ff866d; }
+
+    .empty {
+      padding: 60px 24px;
+      border: 2px dashed var(--ink);
+      border-radius: 22px;
+      background: #fff;
+      text-align: center;
+    }
+    .empty-emoji {
+      display: block;
+      margin-bottom: 14px;
+      font-size: 48px;
+      line-height: 1;
+      animation: float 3s ease-in-out infinite;
+    }
+    .empty h3 {
+      margin: 0 0 8px;
+      font-family: var(--display);
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+    .empty p {
+      margin: 0 auto 20px;
+      max-width: 460px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .empty .btn { min-height: 44px; font-size: 13px; box-shadow: 3px 3px 0 var(--ink); }
+
+    /* ============ about ============ */
+    .about {
+      width: min(1240px, 100%);
+      margin: 92px auto 0;
+      padding: 0 28px;
+    }
+
+    .about-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 46px;
+      border: var(--line);
+      border-radius: 28px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .about-panel::before {
+      content: "✦";
+      position: absolute;
+      right: -18px;
+      bottom: -70px;
+      color: var(--yellow);
+      font-size: 250px;
+      line-height: 1;
+      opacity: 0.14;
+      transform: rotate(12deg);
+      pointer-events: none;
+    }
+    .about-panel .kicker { color: var(--yellow); }
+    .about-head {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .about h2 {
+      margin: 9px 0 0;
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 3.7vw, 3rem);
+      font-weight: 950;
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+      color: var(--paper);
+      text-wrap: balance;
+    }
+    .about-lead {
+      max-width: 330px;
+      margin: 0 0 5px;
+      color: #c9c3b6;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .about-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .about-card {
+      padding: 22px;
+      border: 1.5px solid rgba(255, 247, 236, 0.26);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .about-card:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.08); }
+    .about-card .num {
+      display: inline-block;
+      margin-bottom: 17px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+    }
+    .about-card h3 {
+      margin: 0 0 7px;
+      font-size: 16px;
+      font-weight: 850;
+      letter-spacing: -0.01em;
+    }
+    .about-card p {
+      margin: 0;
+      color: #c9c3b6;
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+
+    /* ============ footer ============ */
+    .site-footer {
+      width: min(1240px, 100%);
+      margin: 56px auto 0;
+      padding: 24px 28px 34px;
+      border-top: var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .footer-brand .footer-star {
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      border: 1.5px solid var(--ink);
+      border-radius: 7px;
+      background: var(--yellow);
+      font-size: 13px;
+    }
+    .footer-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.6;
+      text-align: right;
+    }
+    .footer-note a { text-underline-offset: 2px; }
+    .to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-weight: 850;
+      border-bottom: 1.5px solid var(--ink);
+      font-size: 11.5px;
+      margin-left: 10px;
+    }
+    .to-top:hover { color: var(--coral); border-color: var(--coral); }
+
+    /* ============ toast ============ */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      padding: 11px 18px;
+      border: 2px solid var(--paper);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 0 12px 34px rgba(24, 36, 32, 0.28);
+      font-size: 13px;
+      font-weight: 750;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ============ motion ============ */
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes rise {
+      from { opacity: 0; translate: 0 15px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes spot-in {
+      from { opacity: 0; transform: translateY(18px) rotate(1.2deg); }
+      to { opacity: 1; transform: translateY(0) rotate(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes blink {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(62, 224, 160, 0.55); }
+      50% { box-shadow: 0 0 0 4px rgba(62, 224, 160, 0); }
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: rotate(12deg) scale(1); opacity: 0.9; }
+      50% { transform: rotate(28deg) scale(1.18); opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.25) rotate(-8deg); }
+      100% { transform: scale(1); }
+    }
+
+    /* ============ responsive ============ */
+    @media (max-width: 1060px) {
+      .hero { gap: 36px; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr); }
+      .hero::before { right: 2%; }
+      .spotlight { min-height: 380px; padding: 22px; }
+      .hero-spark { display: none; }
+      .nav { display: none; }
+      .about-head { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .about-lead { max-width: 500px; }
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 52px;
+        padding-top: 48px;
+        padding-bottom: 58px;
+      }
+      .hero::before { top: 24px; right: 12%; width: 62px; height: 62px; opacity: 0.8; }
+      .hero-doodle { display: none; }
+      h1 { max-width: 620px; font-size: clamp(2.8rem, 8.5vw, 4.6rem); }
+      .spotlight-wrap { max-width: 500px; justify-self: start; margin-left: 6px; }
+      .spotlight { min-height: 360px; }
+      .no-ads { right: -8px; bottom: -22px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-inner { padding: 13px 22px; }
+      .site-header .nav { display: none; }
+      .library, .about { padding-left: 22px; padding-right: 22px; }
+      .hero { padding-left: 22px; padding-right: 22px; }
+      .site-footer { padding-left: 22px; padding-right: 22px; }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { gap: 12px; padding: 11px 16px; }
+      .brand-mark { width: 38px; height: 38px; font-size: 21px; border-radius: 11px; }
+      .brand-text { font-size: 18px; }
+      .brand-sub { font-size: 8px; }
+      .header-actions { gap: 7px; }
+      .icon-btn { width: 40px; padding: 0; justify-content: center; }
+      .icon-btn .search-label, .icon-btn .kbd-hint { display: none; }
+      .fav-pill { padding: 0 10px; height: 40px; }
+      .fav-pill .fav-label { display: none; }
+      .fav-count { min-width: 21px; height: 21px; }
+
+      .hero { padding: 38px 16px 48px; gap: 42px; }
+      h1 { font-size: clamp(2.5rem, 11.2vw, 3.7rem); letter-spacing: -0.05em; margin-top: 20px; }
+      .hero h1 br { display: none; }
+      .lede { font-size: 15px; line-height: 1.75; }
+      .hero-cta { gap: 9px; margin-top: 25px; }
+      .btn { min-height: 49px; padding: 0 17px; font-size: 13.5px; flex: 1 1 auto; }
+      .hint { font-size: 11.5px; }
+      .spotlight-wrap { max-width: none; margin: 0 4px 0 2px; }
+      .spotlight { padding: 20px; border-radius: 21px; min-height: 345px; }
+      .spotlight-shadow { inset: 12px -7px -10px 12px; border-radius: 22px; }
+      .no-ads { width: 62px; height: 62px; right: -4px; bottom: -25px; font-size: 11px; }
+      .tape { width: 96px; height: 25px; top: -13px; }
+      .spotlight-icon { width: 62px; height: 62px; font-size: 30px; margin-bottom: 13px; }
+      .spotlight-name { font-size: 2rem; }
+
+      .ticker-item { padding: 10px 20px 10px 0; gap: 20px; font-size: 10.5px; letter-spacing: 0.16em; }
+
+      .library { padding: 58px 16px 0; }
+      .library-head { margin-bottom: 22px; }
+      .library h2 { font-size: clamp(1.75rem, 7.8vw, 2.5rem); }
+      .lib-note { display: none; }
+      .toolbar { padding: 9px; border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
+      .search-box { height: 46px; }
+      .search-box .kbd-hint { display: none; }
+      .search-box input { font-size: 16px; }
+      .tool-btn { height: 44px; padding: 0 12px; font-size: 12px; flex: 1 1 auto; }
+      .toolbar .tool-btn:hover { transform: none; }
+      .filters { gap: 7px; margin-top: 16px; }
+      .chip { padding: 7px 11px; font-size: 11.5px; }
+      .result-meta { margin-bottom: 8px; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .card-hit { min-height: 205px; padding: 17px; }
+      .card-top { margin-bottom: 11px; }
+      .card h3 { font-size: 21px; }
+      .card p { font-size: 13px; }
+      .card:hover { transform: none; box-shadow: var(--shadow); }
+      .card:hover .card-icon { transform: rotate(-2deg); }
+      .card:hover .ext { opacity: 0; }
+
+      .about { margin-top: 64px; padding: 0 16px; }
+      .about-panel { padding: 28px 22px; border-radius: 22px; }
+      .about h2 { font-size: clamp(1.8rem, 8vw, 2.3rem); }
+      .about-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 24px; }
+      .about-card { padding: 18px; }
+      .about-card .num { margin-bottom: 12px; }
+
+      .site-footer { flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px 16px 30px; margin-top: 40px; }
+      .footer-note { text-align: left; }
+      .toast { bottom: 18px; font-size: 12px; padding: 10px 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .ticker-track { animation: none; transform: none; }
+      .ticker { overflow-x: auto; }
+      .card { animation: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#tools">跳到工具列表</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="AI 星图，回到顶部">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-text">AI 星图<span class="brand-sub">ATLAS</span></span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#tools">工具库</a>
+        <a href="#about">怎么挑的</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="headerSearch" type="button" aria-label="搜索 AI 工具">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <span class="search-label">搜索</span>
+          <kbd class="kbd-hint">/</kbd>
+        </button>
+        <button class="fav-pill" id="favToggle" type="button" aria-pressed="false" aria-controls="tools" aria-label="只看收藏">
+          <span class="heart" aria-hidden="true">♥</span>
+          <span class="fav-label">收藏</span>
+          <span class="fav-count" id="favCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-doodle" aria-hidden="true"></div>
+      <span class="hero-spark" aria-hidden="true">✦</span>
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>人工精选 · 每周更新</p>
+        <h1 id="hero-title">好用的 AI，都在<br>这张<span class="mark">地图</span>里。</h1>
+        <p class="lede">
+          <strong><span id="heroToolCount">28</span> 个精选工具，<span id="heroCatCount">8</span> 个分类，0 条广告。</strong><br>
+          不卖课、不套娃，点开就是官网。
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="randomBtn" type="button">
+            <span aria-hidden="true">🎲</span> 随机挖一个
+          </button>
+          <button class="btn btn-ghost" id="favHero" type="button">
+            <span aria-hidden="true">♥</span> 打开收藏夹
+          </button>
+        </div>
+        <p class="hint">小提示：按 <kbd>/</kbd> 随时搜索，<kbd>Esc</kbd> 一键清空。</p>
+      </div>
+
+      <aside class="spotlight-wrap" aria-labelledby="spotlightLabel">
+        <div class="spotlight-shadow" aria-hidden="true"></div>
+        <div class="spotlight" id="spotlight">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="spotlight-top">
+            <p class="spotlight-kicker" id="spotlightLabel">今日灵感 <span class="date" id="spotDate">12/06</span></p>
+            <button class="shuffle" id="shuffleSpot" type="button" title="换一个今日灵感">换一个 ↻</button>
+          </div>
+          <div class="spotlight-icon" id="spotIcon" aria-hidden="true">🎨</div>
+          <p class="spotlight-cat" id="spotCat">绘图</p>
+          <h2 class="spotlight-name" id="spotName">Midjourney</h2>
+          <p class="spotlight-desc" id="spotDesc">把一句话变成一张有电影感的图。中文也能懂，审美一直在线。</p>
+          <div class="spotlight-tags" id="spotTags">
+            <span class="mini-tag">出图</span>
+            <span class="mini-tag">灵感</span>
+          </div>
+          <a class="spotlight-link" id="spotLink" href="https://www.midjourney.com/" target="_blank" rel="noopener noreferrer">
+            去试试 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="no-ads" aria-hidden="true">NO<br>ADS</div>
+      </aside>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item">CHATGPT</span>
+          <span class="ticker-item">CLAUDE</span>
+          <span class="ticker-item">MIDJOURNEY</span>
+          <span class="ticker-item">CURSOR</span>
+          <span class="ticker-item">SUNO</span>
+          <span class="ticker-item">SORA</span>
+          <span class="ticker-item">PERPLEXITY</span>
+          <span class="ticker-item">KIMI</span>
+          <span class="ticker-item">FIGMA</span>
+          <span class="ticker-item">GAMMA</span>
+        </div>
+        <div class="ticker-group">
+          <span class="ticker-item">CHATGPT</span>
+          <span class="ticker-item">CLAUDE</span>
+          <span class="ticker-item">MIDJOURNEY</span>
+          <span class="ticker-item">CURSOR</span>
+          <span class="ticker-item">SUNO</span>
+          <span class="ticker-item">SORA</span>
+          <span class="ticker-item">PERPLEXITY</span>
+          <span class="ticker-item">KIMI</span>
+          <span class="ticker-item">FIGMA</span>
+          <span class="ticker-item">GAMMA</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="library" id="tools" aria-labelledby="library-title">
+      <div class="library-head">
+        <div>
+          <p class="kicker">The Toolbox</p>
+          <h2 id="library-title">挑一个，今天就用起来</h2>
+        </div>
+        <p class="lib-note">都是官网直链<br>没有中间商</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box" role="search" aria-label="工具搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <label class="sr-only" for="searchInput">搜索 AI 工具</label>
+          <input id="searchInput" type="search" placeholder="搜工具、搜场景，比如「代码」…" autocomplete="off" spellcheck="false" />
+          <button class="clear-search" id="clearSearch" type="button" aria-label="清空搜索" hidden>×</button>
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+        <button class="tool-btn" id="randomMini" type="button" aria-label="随机推荐一个工具">
+          <span aria-hidden="true">🎲</span> 手气不错
+        </button>
+        <button class="tool-btn" id="favFilter" type="button" aria-pressed="false">
+          <span aria-hidden="true">♥</span> 只看收藏 <span class="count" id="favFilterCount">0</span>
+        </button>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="按分类筛选"></div>
+
+      <div class="result-meta">
+        <p class="result-text" id="resultText" aria-live="polite">正在整理工具…</p>
+        <button class="reset-filters" id="resetFilters" type="button" hidden>重置筛选 ✕</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="empty" id="empty" hidden>
+        <span class="empty-emoji" aria-hidden="true">🛰️</span>
+        <h3 id="emptyTitle">这一格是空的</h3>
+        <p id="emptyDesc">换个关键词，或者干脆把筛选清掉，重新逛一圈。</p>
+        <button class="btn btn-primary" id="emptyReset" type="button">清空筛选，重新逛</button>
+      </div>
+
+      <noscript>
+        <div class="empty" style="margin-top:20px">
+          <h3>工具列表需要开一下 JavaScript</h3>
+          <p>这个页面用了一点点 JavaScript 来做搜索和收藏，开启后再刷新就好。</p>
+        </div>
+      </noscript>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-panel">
+        <div class="about-head">
+          <div>
+            <p class="kicker">Made by humans</p>
+            <h2 id="about-title">这张地图，是怎么画的？</h2>
+          </div>
+          <p class="about-lead">不追热点，不堆数量。留下的，都是我自己会回头打开第二次的工具。</p>
+        </div>
+        <div class="about-grid">
+          <article class="about-card">
+            <span class="num">01</span>
+            <h3>人工过一遍</h3>
+            <p>每个工具都实际打开用过，看它到底能帮上什么忙，再决定要不要放进来。</p>
+          </article>
+          <article class="about-card">
+            <span class="num">02</span>
+            <h3>直链官网</h3>
+            <p>不绕跳转页、不塞邀请码、不赚差价。点卡片，目的地就是官方站点。</p>
+          </article>
+          <article class="about-card">
+            <span class="num">03</span>
+            <h3>说人话</h3>
+            <p>一句大白话讲清用途，不堆参数和黑话。适合谁、能干嘛，一眼就知道。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="footer-star" aria-hidden="true">✦</span>
+      <span>AI 星图 · 手工整理，偶尔也靠 AI 打杂</span>
+    </div>
+    <p class="footer-note">
+      链接均指向官方网站，打不开就换个网络再试。<br>
+      <a href="repay.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">另外做了个「提前还款策略师」小工具 →</a><br>
+      © <span id="year">2026</span> AI Atlas · <a class="to-top" href="#top">回到顶部 ↑</a>
+    </p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const CATEGORIES = [
+        { key: "chat",   label: "对话", color: "#3d6bff", soft: "#e3eaff" },
+        { key: "image",  label: "绘图", color: "#f0458b", soft: "#ffe4ef" },
+        { key: "video",  label: "视频", color: "#8b5cf6", soft: "#eee6ff" },
+        { key: "code",   label: "编程", color: "#0a9b6c", soft: "#dcf8eb" },
+        { key: "audio",  label: "音频", color: "#d97706", soft: "#fff0d2" },
+        { key: "work",   label: "效率", color: "#ff5c38", soft: "#ffe6de" },
+        { key: "search", label: "搜索", color: "#078f92", soft: "#d8f5f1" },
+        { key: "design", label: "设计", color: "#c026d3", soft: "#f9e2ff" }
+      ];
+
+      const TOOLS = [
+        {
+          id: "chatgpt", name: "ChatGPT", cat: "chat", icon: "💬",
+          url: "https://chatgpt.com/", price: "免费增值",
+          desc: "全能型选手。写方案、改代码、聊灵感，开口就有活。",
+          tags: ["写作", "全能", "对话"], keywords: "openai gpt 聊天 写作 代码"
+        },
+        {
+          id: "claude", name: "Claude", cat: "chat", icon: "🧠",
+          url: "https://claude.ai/", price: "免费增值",
+          desc: "长文阅读和代码审稿的耐心搭子，回答稳，口气也稳。",
+          tags: ["长文", "代码", "分析"], keywords: "anthropic 长文本 阅读 分析 代码"
+        },
+        {
+          id: "kimi", name: "Kimi", cat: "chat", icon: "🌙",
+          url: "https://www.kimi.com/", price: "免费",
+          desc: "中文长文档速读选手。丢一份 PDF 进去，回来就是重点。",
+          tags: ["长文档", "中文", "总结"], keywords: "月之暗面 moonshot 长文档 pdf 总结"
+        },
+        {
+          id: "deepseek", name: "DeepSeek", cat: "chat", icon: "🐋",
+          url: "https://chat.deepseek.com/", price: "免费",
+          desc: "推理和代码的性价比之王，中文语境里格外顺手。",
+          tags: ["推理", "代码", "免费"], keywords: "深度求索 推理 代码 数学"
+        },
+        {
+          id: "midjourney", name: "Midjourney", cat: "image", icon: "🎨",
+          url: "https://www.midjourney.com/", price: "订阅",
+          desc: "把一句话变成一张有电影感的图，审美一直在线。",
+          tags: ["出图", "灵感"], keywords: "ai 绘画 图像 生成 电影感"
+        },
+        {
+          id: "jimeng", name: "即梦", cat: "image", icon: "🖌️",
+          url: "https://jimeng.jianying.com/", price: "免费增值",
+          desc: "字节系 AI 画布，出图快，中文提示词张口就来。",
+          tags: ["中文", "出图", "海报"], keywords: "字节 剪映 绘画 图片 海报"
+        },
+        {
+          id: "ideogram", name: "Ideogram", cat: "image", icon: "🔤",
+          url: "https://ideogram.ai/", price: "免费增值",
+          desc: "最会画字的模型，海报标题不再糊成一团。",
+          tags: ["文字海报", "设计"], keywords: "文字 海报 logo 字体 图像"
+        },
+        {
+          id: "recraft", name: "Recraft", cat: "image", icon: "📐",
+          url: "https://www.recraft.ai/", price: "免费增值",
+          desc: "矢量、图标、品牌素材一把抓，设计师的省力键。",
+          tags: ["矢量", "图标", "品牌"], keywords: "vector 矢量 图标 品牌 插画"
+        },
+        {
+          id: "sora", name: "Sora", cat: "video", icon: "🎬",
+          url: "https://sora.com/", price: "订阅",
+          desc: "用文字拍短片，镜头感和物理世界都可以调。",
+          tags: ["文生视频", "短片"], keywords: "openai 文生视频 短片 镜头"
+        },
+        {
+          id: "kling", name: "可灵", cat: "video", icon: "🎞️",
+          url: "https://klingai.com/", price: "免费增值",
+          desc: "国产视频生成主力，动作自然，人物也稳。",
+          tags: ["国产", "视频生成"], keywords: "快手 可灵 视频 生成 数字人"
+        },
+        {
+          id: "runway", name: "Runway", cat: "video", icon: "🎥",
+          url: "https://runwayml.com/", price: "免费增值",
+          desc: "视频创作者的实验台，运镜、风格、特效都能玩。",
+          tags: ["特效", "运镜", "实验"], keywords: "视频 特效 运镜 剪辑"
+        },
+        {
+          id: "heygen", name: "HeyGen", cat: "video", icon: "🧑‍💼",
+          url: "https://www.heygen.com/", price: "免费增值",
+          desc: "让数字人开口说话，口型对得挺认真。",
+          tags: ["数字人", "口播", "翻译"], keywords: "数字人 口播 虚拟主播 视频翻译"
+        },
+        {
+          id: "cursor", name: "Cursor", cat: "code", icon: "🖱️",
+          url: "https://cursor.com/", price: "免费增值",
+          desc: "把 AI 塞进编辑器，改代码像聊天一样自然。",
+          tags: ["编辑器", "代码", "AI IDE"], keywords: "ide 编程 补全 代码 编辑器"
+        },
+        {
+          id: "copilot", name: "GitHub Copilot", cat: "code", icon: "🐙",
+          url: "https://github.com/features/copilot", price: "订阅",
+          desc: "写代码时的副驾驶，补全、解释、写测试全包。",
+          tags: ["补全", "测试", "代码"], keywords: "github 代码 补全 测试 编程"
+        },
+        {
+          id: "v0", name: "v0", cat: "code", icon: "🧩",
+          url: "https://v0.dev/", price: "免费增值",
+          desc: "一句话生成能用的 React 界面，原型直接能点。",
+          tags: ["前端", "React", "原型"], keywords: "vercel 前端 react 界面 原型 ui"
+        },
+        {
+          id: "bolt", name: "Bolt", cat: "code", icon: "⚡",
+          url: "https://bolt.new/", price: "免费增值",
+          desc: "在浏览器里边聊边搭全栈应用，部署一步到位。",
+          tags: ["全栈", "建站", "快速原型"], keywords: "全栈 建站 部署 应用 编程"
+        },
+        {
+          id: "suno", name: "Suno", cat: "audio", icon: "🎵",
+          url: "https://suno.com/", price: "免费增值",
+          desc: "输入几句歌词，收获一首能循环一整天的歌。",
+          tags: ["音乐", "作曲", "人声"], keywords: "音乐 作曲 唱歌 生成 歌曲"
+        },
+        {
+          id: "elevenlabs", name: "ElevenLabs", cat: "audio", icon: "🎙️",
+          url: "https://elevenlabs.io/", price: "免费增值",
+          desc: "声音克隆与配音，情绪和停顿都像真人。",
+          tags: ["配音", "克隆", "语音"], keywords: "声音 克隆 配音 tts 语音"
+        },
+        {
+          id: "capcut", name: "剪映", cat: "audio", icon: "✂️",
+          url: "https://www.capcut.cn/", price: "免费",
+          desc: "剪辑、字幕、配音一条龙，短视频人的日常主力。",
+          tags: ["剪辑", "字幕", "短视频"], keywords: "视频剪辑 字幕 配音 短视频 capcut"
+        },
+        {
+          id: "notionai", name: "Notion AI", cat: "work", icon: "📝",
+          url: "https://www.notion.com/product/ai", price: "订阅",
+          desc: "在笔记里直接问、直接写、直接总结，不用切窗口。",
+          tags: ["笔记", "总结", "写作"], keywords: "笔记 文档 总结 知识库 写作"
+        },
+        {
+          id: "gamma", name: "Gamma", cat: "work", icon: "🖼️",
+          url: "https://gamma.app/", price: "免费增值",
+          desc: "把大纲变成幻灯片，排版和配色自动好看。",
+          tags: ["PPT", "演示", "大纲"], keywords: "ppt 幻灯片 演示 大纲 汇报"
+        },
+        {
+          id: "napkin", name: "Napkin", cat: "work", icon: "📈",
+          url: "https://www.napkin.ai/", price: "免费",
+          desc: "把一段文字变成清晰的图表，表达立刻有形。",
+          tags: ["图表", "可视化", "表达"], keywords: "图表 可视化 信息图 表达"
+        },
+        {
+          id: "perplexity", name: "Perplexity", cat: "search", icon: "🔍",
+          url: "https://www.perplexity.ai/", price: "免费增值",
+          desc: "带来源的答案，查资料时少开十个标签页。",
+          tags: ["带来源", "调研", "搜索"], keywords: "搜索 问答 来源 调研 资料"
+        },
+        {
+          id: "metaso", name: "秘塔", cat: "search", icon: "🕵️",
+          url: "https://metaso.cn/", price: "免费",
+          desc: "中文搜索加结构化总结，法条和研报也能啃。",
+          tags: ["中文", "研报", "结构化"], keywords: "秘塔 中文 搜索 研报 法律"
+        },
+        {
+          id: "genspark", name: "Genspark", cat: "search", icon: "🧭",
+          url: "https://www.genspark.ai/", price: "免费",
+          desc: "会自己拆任务的搜索代理，给你一份小型报告。",
+          tags: ["AI 代理", "报告", "调研"], keywords: "agent 代理 搜索 报告 调研"
+        },
+        {
+          id: "figma", name: "Figma AI", cat: "design", icon: "🖍️",
+          url: "https://www.figma.com/", price: "免费增值",
+          desc: "在熟悉的设计文件里生成、重写、补全界面。",
+          tags: ["UI", "协作", "设计"], keywords: "ui 界面 设计 协作 原型"
+        },
+        {
+          id: "framer", name: "Framer", cat: "design", icon: "🪄",
+          url: "https://www.framer.com/", price: "免费增值",
+          desc: "从一句话到可发布网站，动效顺手就有。",
+          tags: ["建站", "动效", "发布"], keywords: "建站 网站 动效 发布 设计"
+        },
+        {
+          id: "canva", name: "Canva 可画", cat: "design", icon: "🌈",
+          url: "https://www.canva.cn/", price: "免费增值",
+          desc: "模板海量，AI 补齐文案和图片，小白也能出片。",
+          tags: ["模板", "海报", "小白友好"], keywords: "模板 海报 图片 设计 可画"
+        }
+      ];
+
+      const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.key, c]));
+      const HERO_SPOT_INDEX = TOOLS.findIndex(t => t.id === "midjourney");
+      const FAV_KEY = "ai-atlas-favorites-v1";
+      const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const state = {
+        category: "all",
+        query: "",
+        favOnly: false
+      };
+
+      const els = {
+        grid: document.getElementById("grid"),
+        filters: document.getElementById("filters"),
+        search: document.getElementById("searchInput"),
+        clearSearch: document.getElementById("clearSearch"),
+        resultText: document.getElementById("resultText"),
+        resetFilters: document.getElementById("resetFilters"),
+        empty: document.getElementById("empty"),
+        emptyTitle: document.getElementById("emptyTitle"),
+        emptyDesc: document.getElementById("emptyDesc"),
+        emptyReset: document.getElementById("emptyReset"),
+        favCount: document.getElementById("favCount"),
+        favFilterCount: document.getElementById("favFilterCount"),
+        favToggle: document.getElementById("favToggle"),
+        favFilter: document.getElementById("favFilter"),
+        favHero: document.getElementById("favHero"),
+        toast: document.getElementById("toast"),
+        spotlight: document.getElementById("spotlight"),
+        spotIcon: document.getElementById("spotIcon"),
+        spotCat: document.getElementById("spotCat"),
+        spotName: document.getElementById("spotName"),
+        spotDesc: document.getElementById("spotDesc"),
+        spotTags: document.getElementById("spotTags"),
+        spotLink: document.getElementById("spotLink"),
+        spotDate: document.getElementById("spotDate"),
+        randomBtn: document.getElementById("randomBtn"),
+        randomMini: document.getElementById("randomMini"),
+        shuffleSpot: document.getElementById("shuffleSpot"),
+        headerSearch: document.getElementById("headerSearch")
+      };
+
+      let favorites = loadFavorites();
+      let toastTimer = null;
+      let pickedTimer = null;
+      let spotIndex = HERO_SPOT_INDEX >= 0 ? HERO_SPOT_INDEX : 0;
+
+      function loadFavorites() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+          if (!Array.isArray(raw)) return new Set();
+          const valid = raw.filter(id => TOOLS.some(t => t.id === id));
+          return new Set(valid);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveFavorites() {
+        try {
+          localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+        } catch (e) {
+          /* 本地存储不可用时，收藏仍可在本次浏览中生效 */
+        }
+      }
+
+      function catOf(tool) {
+        return CAT_MAP[tool.cat] || { label: "工具", color: "#5d685f", soft: "#f1eadc" };
+      }
+
+      function todayLabel() {
+        const now = new Date();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        return `${mm}/${dd}`;
+      }
+
+      function showToast(message) {
+        els.toast.textContent = message;
+        els.toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => els.toast.classList.remove("show"), 2600);
+      }
+
+      function buildFilters() {
+        const allChip = `
+          <button class="chip" type="button" data-category="all" aria-pressed="true">
+            <span class="chip-dot" style="--dot: conic-gradient(#ff6b4a, #ffd43b, #3ee0a0, #3d6bff, #ff6b4a)"></span>
+            全部 <span class="chip-count">${TOOLS.length}</span>
+          </button>`;
+        const categoryChips = CATEGORIES.map(cat => {
+          const count = TOOLS.filter(t => t.cat === cat.key).length;
+          return `
+            <button class="chip" type="button" data-category="${cat.key}" aria-pressed="false">
+              <span class="chip-dot" style="--dot:${cat.color}"></span>
+              ${cat.label} <span class="chip-count">${count}</span>
+            </button>`;
+        }).join("");
+        els.filters.innerHTML = allChip + categoryChips;
+
+        els.filters.addEventListener("click", event => {
+          const chip = event.target.closest("[data-category]");
+          if (!chip) return;
+          state.category = chip.dataset.category;
+          syncFilterUI();
+          renderGrid();
+        });
+      }
+
+      function syncFilterUI() {
+        els.filters.querySelectorAll("[data-category]").forEach(chip => {
+          chip.setAttribute("aria-pressed", String(chip.dataset.category === state.category));
+        });
+        els.favFilter.setAttribute("aria-pressed", String(state.favOnly));
+        els.favToggle.setAttribute("aria-pressed", String(state.favOnly));
+        els.favFilter.classList.toggle("is-on", state.favOnly);
+        els.favToggle.classList.toggle("is-on", state.favOnly);
+        els.clearSearch.hidden = state.query.length === 0;
+        const filtering = state.category !== "all" || state.query.length > 0 || state.favOnly;
+        els.resetFilters.hidden = !filtering;
+      }
+
+      function syncFavCounts() {
+        els.favCount.textContent = String(favorites.size);
+        els.favFilterCount.textContent = String(favorites.size);
+        els.favToggle.setAttribute("aria-label", `只看收藏，共 ${favorites.size} 个`);
+      }
+
+      function filteredTools() {
+        const query = state.query.trim().toLowerCase();
+        const terms = query.split(/\s+/).filter(Boolean);
+        return TOOLS.filter(tool => {
+          if (state.category !== "all" && tool.cat !== state.category) return false;
+          if (state.favOnly && !favorites.has(tool.id)) return false;
+          if (!terms.length) return true;
+          const meta = catOf(tool);
+          const haystack = [tool.name, tool.desc, tool.price, meta.label, ...(tool.tags || []), tool.keywords]
+            .join(" ")
+            .toLowerCase();
+          return terms.every(term => haystack.includes(term));
+        });
+      }
+
+      function cardTemplate(tool, index) {
+        const cat = catOf(tool);
+        const isFav = favorites.has(tool.id);
+        return `
+          <article class="card" data-card-id="${tool.id}" style="--i:${index % 9};--accent:${cat.color};--soft:${cat.soft}">
+            <a class="card-hit" href="${tool.url}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${tool.name}，在新标签页进入官网">
+              <div class="card-top">
+                <span class="card-icon" aria-hidden="true">${tool.icon}</span>
+                <span class="cat-label">${cat.label}</span>
+              </div>
+              <h3>${tool.name}<span class="ext" aria-hidden="true">↗</span></h3>
+              <p>${tool.desc}</p>
+              <div class="card-foot">
+                <span class="price">${tool.price}</span>
+                <span class="open-label">查看官网</span>
+              </div>
+            </a>
+            <button class="fav-btn${isFav ? " is-fav" : ""}" type="button" data-fav="${tool.id}"
+              aria-pressed="${isFav}" aria-label="${isFav ? "取消收藏" : "收藏"} ${tool.name}" title="${isFav ? "取消收藏" : "收藏"}">
+              <span aria-hidden="true">♥</span>
+            </button>
+          </article>`;
+      }
+
+      function renderGrid(animate = true) {
+        const results = filteredTools();
+        els.grid.classList.toggle("no-anim", !animate);
+        els.grid.innerHTML = results.map(cardTemplate).join("");
+
+        const hasFilter = state.category !== "all" || state.query.length > 0 || state.favOnly;
+        const count = results.length;
+        let message;
+        if (state.favOnly && favorites.size === 0) {
+          message = "收藏夹还空着，看到喜欢的就点一下 ♥";
+        } else if (state.query && state.category !== "all") {
+          message = `“${state.query.trim()}” · ${CAT_MAP[state.category].label}分类 · ${count} 个结果`;
+        } else if (state.query) {
+          message = `“${state.query.trim()}” · 找到 ${count} 个工具`;
+        } else if (state.favOnly) {
+          message = `收藏夹里躺着 ${count} 个工具`;
+        } else if (state.category !== "all") {
+          message = `${CAT_MAP[state.category].label}分类 · ${count} 个工具`;
+        } else {
+          message = `全部 ${count} 个工具，慢慢逛。`;
+        }
+        els.resultText.textContent = message;
+
+        if (count === 0) {
+          els.grid.hidden = true;
+          els.empty.hidden = false;
+          if (state.favOnly && favorites.size === 0) {
+            els.emptyTitle.textContent = "收藏夹还空着";
+            els.emptyDesc.textContent = "看到心动的工具，就点一下卡片右上角的 ♥。它会被存在这台设备上，下次还在。";
+            els.emptyReset.textContent = "去逛逛全部工具";
+          } else if (state.query) {
+            els.emptyTitle.textContent = "没搜到，但别急着走";
+            els.emptyDesc.textContent = `“${state.query.trim()}” 暂时没有匹配项。试试「写作」「代码」「视频」这类场景词，或者清空筛选。`;
+            els.emptyReset.textContent = "清空筛选，重新逛";
+          } else {
+            els.emptyTitle.textContent = "这一格是空的";
+            els.emptyDesc.textContent = "换个分类，或者把筛选清掉，重新逛一圈。";
+            els.emptyReset.textContent = "清空筛选，重新逛";
+          }
+        } else {
+          els.grid.hidden = false;
+          els.empty.hidden = true;
+        }
+
+        syncFavCounts();
+        syncFilterUI();
+
+        if (hasFilter && count > 0) {
+          els.resultText.textContent += " · 点右上角重置";
+        }
+      }
+
+      function toggleFavorite(id) {
+        if (favorites.has(id)) {
+          favorites.delete(id);
+          showToast("已从收藏夹移出");
+        } else {
+          favorites.add(id);
+          showToast("收好了 ♥ 下次还在这里");
+        }
+        saveFavorites();
+        syncFavCounts();
+
+        if (state.favOnly) {
+          renderGrid(false);
+          return;
+        }
+
+        const card = els.grid.querySelector(`[data-card-id="${id}"]`);
+        if (card) {
+          const button = card.querySelector(".fav-btn");
+          const isFav = favorites.has(id);
+          button.classList.toggle("is-fav", isFav);
+          button.setAttribute("aria-pressed", String(isFav));
+          button.setAttribute("aria-label", `${isFav ? "取消收藏" : "收藏"} ${TOOLS.find(t => t.id === id).name}`);
+          button.title = isFav ? "取消收藏" : "收藏";
+        }
+        syncFilterUI();
+      }
+
+      els.grid.addEventListener("click", event => {
+        const favButton = event.target.closest(".fav-btn");
+        if (!favButton) return;
+        event.preventDefault();
+        toggleFavorite(favButton.dataset.fav);
+      });
+
+      function renderSpotlight(index) {
+        spotIndex = ((index % TOOLS.length) + TOOLS.length) % TOOLS.length;
+        const tool = TOOLS[spotIndex];
+        const cat = catOf(tool);
+        els.spotlight.style.setProperty("--spot-bg", cat.soft);
+        els.spotlight.style.setProperty("--spot-accent", cat.color);
+        els.spotIcon.textContent = tool.icon;
+        els.spotCat.textContent = cat.label;
+        els.spotName.textContent = tool.name;
+        els.spotDesc.textContent = tool.desc;
+        els.spotTags.innerHTML = tool.tags.map(tag => `<span class="mini-tag">${tag}</span>`).join("");
+        els.spotLink.href = tool.url;
+        els.spotLink.setAttribute("aria-label", `去 ${tool.name} 官网看看，在新标签页打开`);
+        els.spotDate.textContent = todayLabel();
+      }
+
+      function randomToolFrom(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function randomPick() {
+        let pool = filteredTools();
+        if (!pool.length) {
+          resetAll();
+          pool = TOOLS;
+          showToast("筛选太严啦，先帮你全部打开");
+        }
+        const tool = randomToolFrom(pool);
+
+        requestAnimationFrame(() => {
+          const card = els.grid.querySelector(`[data-card-id="${tool.id}"]`);
+          if (!card) return;
+          card.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "center" });
+          els.grid.querySelectorAll(".is-picked").forEach(el => el.classList.remove("is-picked"));
+          card.classList.add("is-picked");
+          window.clearTimeout(pickedTimer);
+          pickedTimer = window.setTimeout(() => card.classList.remove("is-picked"), 3000);
+          showToast(`挖到宝了：${tool.name}，去试试？`);
+        });
+      }
+
+      function resetAll() {
+        state.category = "all";
+        state.query = "";
+        state.favOnly = false;
+        els.search.value = "";
+        syncFilterUI();
+        renderGrid();
+      }
+
+      function setFavOnly(value) {
+        state.favOnly = value;
+        syncFilterUI();
+        renderGrid();
+        if (value) {
+          if (favorites.size === 0) {
+            showToast("收藏夹还空着，先点几颗心吧");
+          } else {
+            showToast(`只看你收藏的 ${favorites.size} 个工具`);
+          }
+          document.getElementById("tools").scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
+        }
+      }
+
+      els.search.addEventListener("input", () => {
+        state.query = els.search.value;
+        renderGrid(false);
+      });
+
+      els.clearSearch.addEventListener("click", () => {
+        state.query = "";
+        els.search.value = "";
+        els.search.focus();
+        renderGrid(false);
+      });
+
+      els.resetFilters.addEventListener("click", resetAll);
+      els.emptyReset.addEventListener("click", resetAll);
+
+      els.favToggle.addEventListener("click", () => setFavOnly(!state.favOnly));
+      els.favFilter.addEventListener("click", () => setFavOnly(!state.favOnly));
+      els.favHero.addEventListener("click", () => setFavOnly(true));
+
+      els.randomBtn.addEventListener("click", randomPick);
+      els.randomMini.addEventListener("click", randomPick);
+
+      els.shuffleSpot.addEventListener("click", () => {
+        let next = Math.floor(Math.random() * TOOLS.length);
+        if (TOOLS.length > 1) {
+          while (next === spotIndex) next = Math.floor(Math.random() * TOOLS.length);
+        }
+        renderSpotlight(next);
+      });
+
+      els.headerSearch.addEventListener("click", () => {
+        els.search.focus({ preventScroll: true });
+        document.getElementById("tools").scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
+      });
+
+      document.addEventListener("keydown", event => {
+        const tag = (event.target.tagName || "").toLowerCase();
+        const typing = tag === "input" || tag === "textarea" || event.target.isContentEditable;
+        if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+          event.preventDefault();
+          els.search.focus();
+          els.search.select();
+        }
+        if (event.key === "Escape" && (state.query || document.activeElement === els.search)) {
+          state.query = "";
+          els.search.value = "";
+          renderGrid();
+          els.search.blur();
+        }
+      });
+
+      document.getElementById("heroToolCount").textContent = String(TOOLS.length);
+      document.getElementById("heroCatCount").textContent = String(CATEGORIES.length);
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+
+      buildFilters();
+      syncFavCounts();
+      renderSpotlight(HERO_SPOT_INDEX >= 0 ? HERO_SPOT_INDEX : 0);
+      renderGrid();
+      syncFilterUI();
+    })();
+  </script>
+</body>
+</html>
