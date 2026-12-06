@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>人民币大写 · 小站合集</title>
+<meta name="description" content="数字金额转财务大写：壹佰贰拾叁元肆角伍分。" />
+<meta name="theme-color" content="#FFF7EC" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD43B' stroke='%23182420' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' font-family='sans-serif' font-weight='900' fill='%23182420'%3E%C2%A5%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --paper:#fff7ec; --ink:#182420; --muted:#5d685f;
+    --coral:#ff6b4a; --yellow:#ffd43b; --blue:#3d6bff; --mint:#3ee0a0; --pink:#ffb7d5;
+    --line:2px solid var(--ink); --shadow:6px 6px 0 var(--ink); --shadow-sm:4px 4px 0 var(--ink);
+    --display:"Arial Black","Avenir Next","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    --body:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;color:var(--ink);background-color:var(--paper);
+    background-image:radial-gradient(rgba(24,36,32,.075) .8px,transparent .8px);
+    background-size:17px 17px;font-family:var(--body);-webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+  }
+  ::selection{background:var(--yellow);color:var(--ink)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+
+  /* 顶栏 */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 0}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;text-decoration:none;
+    border:var(--line);background:#fff;border-radius:999px;padding:7px 14px;box-shadow:3px 3px 0 var(--ink)}
+  .back:hover{background:var(--yellow)}
+  .tag{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+
+  /* 标题区 */
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+    border:var(--line);border-radius:999px;background:#fff;padding:6px 12px;box-shadow:3px 3px 0 var(--ink);margin-top:34px}
+  .kicker i{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+  h1{font-family:var(--display);font-size:clamp(30px,6.4vw,44px);line-height:1.06;letter-spacing:-.02em;margin:18px 0 0}
+  h1 mark{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);color:inherit;padding:0 .06em}
+  .lede{margin:14px 0 0;font-size:14.5px;line-height:1.7;color:var(--muted);max-width:52ch}
+
+  /* 输入卡 */
+  .panel{background:#fff;border:var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;margin-top:26px}
+  .panel-h{font-size:11.5px;font-weight:900;letter-spacing:.12em;color:var(--muted);margin:0 0 14px}
+  .field{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1.5px dashed rgba(24,36,32,.14)}
+  .field:last-child{border-bottom:0;padding-bottom:0}
+  .field label{font-size:13.5px;font-weight:700;line-height:1.4}
+  .field label small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+  .inp{flex:none;display:flex;align-items:center;gap:4px;border:var(--line);border-radius:12px;background:var(--paper);
+    padding:7px 11px;box-shadow:2px 2px 0 var(--ink);transition:background .15s}
+  .inp:focus-within{background:#fff9d9}
+  .inp input{width:104px;border:0;background:none;outline:none;text-align:right;font-family:var(--display);
+    font-size:17px;font-variant-numeric:tabular-nums;color:var(--ink);-moz-appearance:textfield}
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .inp .u{font-size:11.5px;font-weight:700;color:var(--muted);min-width:12px}
+
+  /* 结果 */
+  .result{margin-top:22px}
+  .big{background:var(--ink);color:var(--paper);border:var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 20px}
+  .big .lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#9fb0a5}
+  .big .val{font-family:var(--display);font-size:clamp(30px,8vw,44px);line-height:1.05;margin-top:6px;
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .big .val span{font-size:.5em;font-weight:700;color:var(--yellow);margin-left:6px}
+  .big .sub{margin-top:8px;font-size:12.5px;color:#c8d3cc;line-height:1.6}
+
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+  .stat{background:#fff;border:var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:13px 14px}
+  .stat .lab{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+  .stat .val{font-family:var(--display);font-size:21px;margin-top:5px;font-variant-numeric:tabular-nums;line-height:1.15}
+  .stat .val em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);margin-left:3px}
+  .stat.hl{background:var(--yellow)}
+  .stat.hl2{background:var(--mint)}
+
+  /* 表格 */
+  .tblwrap{margin-top:20px;background:#fff;border:var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .tblwrap h3{margin:0;padding:12px 15px;font-size:12px;font-weight:900;letter-spacing:.08em;
+    background:var(--paper);border-bottom:var(--line)}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 15px;text-align:right;font-size:12.5px}
+  th{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.05em;background:#fdfaf3}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:nth-child(even){background:rgba(24,36,32,.025)}
+  td b{font-weight:800}
+  tr.hi td{background:#fff6d6}
+
+  /* 说明 / 页脚 */
+  .note{margin-top:24px;font-size:12px;line-height:1.85;color:var(--muted)}
+  .note b{color:var(--ink)}
+  .note ul{margin:8px 0 0;padding-left:18px}
+  .note li{margin:3px 0}
+  .foot{margin-top:30px;padding-top:18px;border-top:var(--line);display:flex;flex-wrap:wrap;gap:9px}
+  .foot a{font-size:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:#fff;
+    border-radius:999px;padding:7px 13px;box-shadow:2px 2px 0 var(--ink)}
+  .foot a:hover{background:var(--yellow)}
+
+  .bar{height:12px;border:2px solid var(--ink);border-radius:99px;background:var(--paper);overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--coral)}
+  .bar i.mint{background:var(--mint)}
+  .barrow{margin-top:14px}
+  .barrow .t{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted)}
+
+  @media (max-width:520px){
+    .wrap{padding:0 14px 64px}
+    .panel{padding:16px;border-radius:16px}
+    .big{padding:18px 16px}
+    .stats{gap:9px}
+    .stat{padding:11px 12px}
+    .stat .val{font-size:18px}
+    .inp input{width:88px;font-size:16px}
+    .field label{font-size:12.5px}
+    th,td{padding:7px 11px;font-size:12px}
+    .foot a{font-size:11.5px;padding:6px 11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html"><span aria-hidden="true">←</span> 小站合集</a>
+    <span class="tag">日常 · 财务</span>
+  </div>
+
+  <p class="kicker"><i></i>按财务规范写，含零的规则</p>
+  <h1>金额转大写，<br /><mark>报销单不再写错</mark>。</h1>
+  <p class="lede">填小写金额，立刻出大写。按财务规范处理「整」「零」「角分」这些容易写错的地方。</p>
+
+  <style>
+  .out{background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:18px;
+    box-shadow:6px 6px 0 var(--ink);padding:22px 20px;margin-top:22px}
+  .out .lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#9fb0a5}
+  .out .txt{font-family:var(--display);font-size:clamp(19px,4.6vw,27px);line-height:1.5;
+    margin-top:10px;letter-spacing:.01em;word-break:break-all}
+  .out .copy{margin-top:14px;font-family:var(--body);font-size:12px;font-weight:800;
+    border:2px solid var(--paper);background:transparent;color:var(--paper);border-radius:999px;
+    padding:6px 14px;cursor:pointer}
+  .out .copy:hover{background:var(--yellow);color:var(--ink);border-color:var(--ink)}
+  .err{font-size:12.5px;font-weight:700;color:#b3271a;margin-top:10px}
+  .segq{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .segq button{font-family:var(--body);font-size:12px;font-weight:800;border:2px solid var(--ink);
+    background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+  .segq button:hover{background:var(--yellow)}
+</style>
+<div class="panel">
+  <p class="panel-h">输入金额</p>
+  <div class="field">
+    <label>小写金额<small>最多到 999999999999.99，两位小数</small></label>
+    <div class="inp"><span class="u">¥</span><input id="amt" type="number" value="1234.56" step="0.01" min="0" style="width:170px" /></div>
+  </div>
+  <div class="segq">
+    <button type="button" class="q" data-v="88">试个 88</button>
+    <button type="button" class="q" data-v="1234.56">1234.56</button>
+    <button type="button" class="q" data-v="10000">1 万</button>
+    <button type="button" class="q" data-v="100000000">1 亿</button>
+  </div>
+  <div class="err" id="err" style="display:none"></div>
+</div>
+
+<div class="out">
+  <div class="lab">大写金额</div>
+  <div class="txt" id="out">—</div>
+  <button class="copy" id="cp">复制</button>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="lab">整数部分</div><div class="val" id="p1">—</div></div>
+  <div class="stat"><div class="lab">角 / 分</div><div class="val" id="p2">—</div></div>
+</div>
+
+  <div class="note"><b>规则：</b>按财务规范写——金额到「元」为止加「整」；有角无分写「X角整」；有分则角后不加整；中间有零（如 10001 元）要写「零」。
+<ul>
+  <li>10001 → 壹万零壹元整（不是 壹万壹元）</li>
+  <li>1234.50 → 壹仟贰佰叁拾肆元伍角整</li>
+  <li>1234.05 → 壹仟贰佰叁拾肆元零伍分</li>
+  <li>0.05 → 伍分（前面不写「零元」）</li>
+</ul></div>
+
+  <div class="foot"><a href="img.html">图片压到指定大小</a><a href="qrcode.html">二维码</a><a href="rmb.html">人民币大写</a><a href="percent.html">百分比 · 折扣</a><a href="tax.html">税后工资</a><a href="bonus.html">年终奖</a><a href="compound.html">定投复利</a><a href="repay.html">提前还款</a><a href="index.html">回合集</a></div>
+</div>
+<script>
+
+
+(function(){
+  var D=['零','壹','贰','叁','肆','伍','陆','柒','捌','玖'];
+  var U4=['','拾','佰','仟'], B=['','万','亿','万亿'];
+
+  function intCn(s){
+    while(s.length%4) s='0'+s;
+    var groups=[];
+    for(var i=0;i<s.length;i+=4) groups.push(s.substr(i,4));
+    var res='',needZero=false;
+    for(var gi=0;gi<groups.length;gi++){
+      var g=groups[gi], unit=B[groups.length-1-gi], v=parseInt(g,10);
+      if(v===0){ needZero=true; continue; }
+      var part='';
+      for(var j=0;j<4;j++){
+        var d=+g[j], u=U4[3-j];
+        if(d===0){
+          if(part && part.charAt(part.length-1)!=='零') part+='零';
+        }else{
+          part+=D[d]+u;
+        }
+      }
+      part=part.replace(/零+$/,'');
+      if(res && (needZero || v<1000)) res+='零';
+      res+=part+unit;
+      needZero=false;
+    }
+    return res;
+  }
+
+  function rmb(x){
+    if(!isFinite(x)) return {t:'请输入数字'};
+    if(x<0) return {t:'金额不能是负数'};
+    if(x>=1e12) return {t:'太大了，本工具最多 999999999999.99'};
+    var s=x.toFixed(2).split('.');
+    var ip=s[0].replace(/^0+/,''), fp=s[1];
+    var jiao=+fp[0], fen=+fp[1];
+    var head = ip==='' ? '' : intCn(ip)+'元';
+    if(!head) head='';
+    var out;
+    if(!ip && !jiao && !fen) out='零元整';
+    else if(jiao===0 && fen===0) out=head+'整';
+    else{
+      out=head;
+      if(jiao) out+=D[jiao]+'角';
+      else if(head) out+='零';
+      if(fen) out+=D[fen]+'分';
+      else out+='整';
+    }
+    return {t:out, ip:ip?intCn(ip)+'元':'零', jj:(jiao?D[jiao]+'角':'零角')+' '+(fen?D[fen]+'分':'零分')};
+  }
+
+  var $=function(id){return document.getElementById(id)};
+  function upd(){
+    var v=parseFloat($('amt').value);
+    var r=rmb(isNaN(v)?0:v);
+    $('out').textContent=r.t;
+    $('p1').textContent=r.ip||'零';
+    $('p2').textContent=r.jj||'—';
+    $('err').style.display='none';
+  }
+  $('amt').addEventListener('input',upd);
+  document.querySelectorAll('button.q').forEach(function(b){
+    b.addEventListener('click',function(){
+      $('amt').value=b.getAttribute('data-v');upd();
+    });
+  });
+  $('cp').addEventListener('click',function(){
+    var t=$('out').textContent, me=this;
+    var done=function(){me.textContent='已复制';setTimeout(function(){me.textContent='复制'},1200)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done,done);
+    }else{
+      var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done();
+    }
+  });
+  upd();
+})();
+
+</script>
+</body>
+</html>
