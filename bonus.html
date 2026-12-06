@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>年终奖计税对比 · 小站合集</title>
+<meta name="description" content="年终奖单独计税和并入综合所得，两种算法差多少钱，一眼看出哪个更省。" />
+<meta name="theme-color" content="#FFF7EC" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD43B' stroke='%23182420' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' font-family='sans-serif' font-weight='900' fill='%23182420'%3E%C2%A5%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --paper:#fff7ec; --ink:#182420; --muted:#5d685f;
+    --coral:#ff6b4a; --yellow:#ffd43b; --blue:#3d6bff; --mint:#3ee0a0; --pink:#ffb7d5;
+    --line:2px solid var(--ink); --shadow:6px 6px 0 var(--ink); --shadow-sm:4px 4px 0 var(--ink);
+    --display:"Arial Black","Avenir Next","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    --body:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;color:var(--ink);background-color:var(--paper);
+    background-image:radial-gradient(rgba(24,36,32,.075) .8px,transparent .8px);
+    background-size:17px 17px;font-family:var(--body);-webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+  }
+  ::selection{background:var(--yellow);color:var(--ink)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+
+  /* 顶栏 */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 0}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;text-decoration:none;
+    border:var(--line);background:#fff;border-radius:999px;padding:7px 14px;box-shadow:3px 3px 0 var(--ink)}
+  .back:hover{background:var(--yellow)}
+  .tag{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+
+  /* 标题区 */
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+    border:var(--line);border-radius:999px;background:#fff;padding:6px 12px;box-shadow:3px 3px 0 var(--ink);margin-top:34px}
+  .kicker i{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+  h1{font-family:var(--display);font-size:clamp(30px,6.4vw,44px);line-height:1.06;letter-spacing:-.02em;margin:18px 0 0}
+  h1 mark{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);color:inherit;padding:0 .06em}
+  .lede{margin:14px 0 0;font-size:14.5px;line-height:1.7;color:var(--muted);max-width:52ch}
+
+  /* 输入卡 */
+  .panel{background:#fff;border:var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;margin-top:26px}
+  .panel-h{font-size:11.5px;font-weight:900;letter-spacing:.12em;color:var(--muted);margin:0 0 14px}
+  .field{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1.5px dashed rgba(24,36,32,.14)}
+  .field:last-child{border-bottom:0;padding-bottom:0}
+  .field label{font-size:13.5px;font-weight:700;line-height:1.4}
+  .field label small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+  .inp{flex:none;display:flex;align-items:center;gap:4px;border:var(--line);border-radius:12px;background:var(--paper);
+    padding:7px 11px;box-shadow:2px 2px 0 var(--ink);transition:background .15s}
+  .inp:focus-within{background:#fff9d9}
+  .inp input{width:104px;border:0;background:none;outline:none;text-align:right;font-family:var(--display);
+    font-size:17px;font-variant-numeric:tabular-nums;color:var(--ink);-moz-appearance:textfield}
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .inp .u{font-size:11.5px;font-weight:700;color:var(--muted);min-width:12px}
+
+  /* 结果 */
+  .result{margin-top:22px}
+  .big{background:var(--ink);color:var(--paper);border:var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 20px}
+  .big .lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#9fb0a5}
+  .big .val{font-family:var(--display);font-size:clamp(30px,8vw,44px);line-height:1.05;margin-top:6px;
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .big .val span{font-size:.5em;font-weight:700;color:var(--yellow);margin-left:6px}
+  .big .sub{margin-top:8px;font-size:12.5px;color:#c8d3cc;line-height:1.6}
+
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+  .stat{background:#fff;border:var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:13px 14px}
+  .stat .lab{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+  .stat .val{font-family:var(--display);font-size:21px;margin-top:5px;font-variant-numeric:tabular-nums;line-height:1.15}
+  .stat .val em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);margin-left:3px}
+  .stat.hl{background:var(--yellow)}
+  .stat.hl2{background:var(--mint)}
+
+  /* 表格 */
+  .tblwrap{margin-top:20px;background:#fff;border:var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .tblwrap h3{margin:0;padding:12px 15px;font-size:12px;font-weight:900;letter-spacing:.08em;
+    background:var(--paper);border-bottom:var(--line)}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 15px;text-align:right;font-size:12.5px}
+  th{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.05em;background:#fdfaf3}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:nth-child(even){background:rgba(24,36,32,.025)}
+  td b{font-weight:800}
+  tr.hi td{background:#fff6d6}
+
+  /* 说明 / 页脚 */
+  .note{margin-top:24px;font-size:12px;line-height:1.85;color:var(--muted)}
+  .note b{color:var(--ink)}
+  .note ul{margin:8px 0 0;padding-left:18px}
+  .note li{margin:3px 0}
+  .foot{margin-top:30px;padding-top:18px;border-top:var(--line);display:flex;flex-wrap:wrap;gap:9px}
+  .foot a{font-size:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:#fff;
+    border-radius:999px;padding:7px 13px;box-shadow:2px 2px 0 var(--ink)}
+  .foot a:hover{background:var(--yellow)}
+
+  .bar{height:12px;border:2px solid var(--ink);border-radius:99px;background:var(--paper);overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--coral)}
+  .bar i.mint{background:var(--mint)}
+  .barrow{margin-top:14px}
+  .barrow .t{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted)}
+
+  @media (max-width:520px){
+    .wrap{padding:0 14px 64px}
+    .panel{padding:16px;border-radius:16px}
+    .big{padding:18px 16px}
+    .stats{gap:9px}
+    .stat{padding:11px 12px}
+    .stat .val{font-size:18px}
+    .inp input{width:88px;font-size:16px}
+    .field label{font-size:12.5px}
+    th,td{padding:7px 11px;font-size:12px}
+    .foot a{font-size:11.5px;padding:6px 11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html"><span aria-hidden="true">←</span> 小站合集</a>
+    <span class="tag">钱袋子 · 02</span>
+  </div>
+
+  <p class="kicker"><i></i>钱袋子 · 02</p>
+  <h1>年终奖两种算法，<br>哪种更省</h1>
+  <p class="lede">年终奖可以单独计税，也可以合进全年工资一起算。选错了可能少拿几千块，这里直接告诉你差多少。</p>
+
+  
+  <div class="panel">
+    <p class="panel-h">填你的全年数字</p>
+    <div class="field">
+      <label for="bonus">年终奖<small>税前金额，单独发的那笔</small></label>
+      <div class="inp"><input id="bonus" type="number" inputmode="decimal" value="36000" min="0" step="1000"><span class="u">元</span></div>
+    </div>
+    <div class="field">
+      <label for="salary">全年工资收入<small>12 个月税前工资合计，不含年终奖</small></label>
+      <div class="inp"><input id="salary" type="number" inputmode="decimal" value="240000" min="0" step="10000"><span class="u">元</span></div>
+    </div>
+    <div class="field">
+      <label for="social">全年五险一金 · 个人部分<small>月缴 × 12</small></label>
+      <div class="inp"><input id="social" type="number" inputmode="decimal" value="42000" min="0" step="1000"><span class="u">元</span></div>
+    </div>
+    <div class="field">
+      <label for="special">全年专项附加扣除<small>每月合计 × 12</small></label>
+      <div class="inp"><input id="special" type="number" inputmode="decimal" value="24000" min="0" step="1000"><span class="u">元</span></div>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="big">
+      <p class="lab">两种算法，差多少</p>
+      <div class="val" id="diff">—<span>元</span></div>
+      <p class="sub" id="diffSub">—</p>
+    </div>
+    <div class="stats">
+      <div class="stat hl"><p class="lab">单独计税 · 合计</p><p class="val" id="sepTotal">—</p></div>
+      <div class="stat hl2"><p class="lab">并入综合所得 · 合计</p><p class="val" id="mergeTotal">—</p></div>
+      <div class="stat"><p class="lab">这笔奖金适用税率</p><p class="val" id="bRate">—</p></div>
+      <div class="stat"><p class="lab">工资部分已缴</p><p class="val" id="wageTax">—</p></div>
+    </div>
+  </div>
+
+  <div class="tblwrap">
+    <h3>奖金跳到下一档，会多交多少</h3>
+    <table>
+      <thead><tr><th>奖金到这个数</th><th>多发 1 元</th><th>实际少拿</th></tr></thead>
+      <tbody id="cliffs"></tbody>
+    </table>
+  </div>
+
+
+  <div class="note">
+    <p><b>两种算法</b>：年终奖可以选「单独计税」——奖金除以 12 找月度税率，再乘全额；也可以选「并入综合所得」——和全年工资加在一起按年度税率表算。哪个省选哪个，每年汇算时能改一次。</p>
+    <ul>
+      <li>跳档表说明的是：奖金刚好超过 36000、144000 这些整数点时，多拿一块钱可能多交两千多，实际到手反而更少。这时候跟公司商量拆开发放更划算。</li>
+      <li>单独计税政策延续到 2027 年底。</li>
+      <li>这里按「全年五险一金和专项附加扣除是固定值」估算，实际以单位申报和年度汇算为准。</li>
+    </ul>
+</div>
+
+  <div class="foot"><a href="tax.html">税后工资</a><a href="compound.html">定投复利</a><a href="repay.html">提前还款</a><a href="index.html">回合集</a></div>
+</div>
+<script>
+/* 小站合集 · 钱袋子工具共用计算核心
+   纯函数，无 DOM 依赖。页面里内联，node 里可直接 require 做测试。 */
+
+// 年度综合所得税率表（2025 起，无变化）：[级距上限, 税率, 速算扣除数]
+var TAX_ANNUAL = [
+  [36000, 0.03, 0],
+  [144000, 0.10, 2520],
+  [300000, 0.20, 16920],
+  [420000, 0.25, 31920],
+  [660000, 0.30, 52920],
+  [960000, 0.35, 85920],
+  [Infinity, 0.45, 181920]
+];
+
+// 月度税率表（全年一次性奖金单独计税用）：[月均级距上限, 税率, 速算扣除数]
+var TAX_MONTH = [
+  [3000, 0.03, 0],
+  [12000, 0.10, 210],
+  [25000, 0.20, 1410],
+  [35000, 0.25, 2660],
+  [55000, 0.30, 4410],
+  [80000, 0.35, 7160],
+  [Infinity, 0.45, 15160]
+];
+
+function bracketTax(income, table) {
+  var x = Math.max(0, income);
+  for (var i = 0; i < table.length; i++) {
+    if (x <= table[i][0]) return Math.max(0, x * table[i][1] - table[i][2]);
+  }
+  return 0;
+}
+
+function annualTax(taxable) { return bracketTax(taxable, TAX_ANNUAL); }
+
+// 月度税率表查表（输入是"奖金 ÷ 12"）
+function monthRate(perMonth) {
+  var p = Math.max(0, perMonth);
+  for (var i = 0; i < TAX_MONTH.length; i++) {
+    if (p <= TAX_MONTH[i][0]) return { rate: TAX_MONTH[i][1], deduct: TAX_MONTH[i][2], cap: TAX_MONTH[i][0] };
+  }
+  return { rate: 0.45, deduct: 15160, cap: Infinity };
+}
+
+/* 工资薪金累计预扣法
+   salary 月税前工资 / social 月五险一金个人部分 / special 月专项附加扣除 / months 月数 */
+function payroll(opts) {
+  var salary = Math.max(0, opts.salary || 0);
+  var social = Math.max(0, opts.social || 0);
+  var special = Math.max(0, opts.special || 0);
+  var months = Math.max(1, Math.min(12, opts.months || 12));
+  var base = salary - social - 5000 - special;   // 每月新增应纳税所得额（可能为负）
+
+  var rows = [], cum = 0, paid = 0;
+  for (var m = 1; m <= months; m++) {
+    cum += base;
+    var due = annualTax(cum);              // 累计应纳税额
+    var monthTax = Math.max(0, due - paid); // 当月应预扣（负数不退，结转下月）
+    paid = Math.max(paid, due);
+    rows.push({
+      month: m,
+      cumTaxable: cum,
+      tax: monthTax,
+      net: salary - social - monthTax
+    });
+  }
+  var totalTax = rows.reduce(function (s, r) { return s + r.tax; }, 0);
+  var totalIncome = salary * months;
+  var totalNet = totalIncome - social * months - totalTax;
+  return {
+    rows: rows,
+    totalTax: totalTax,
+    totalIncome: totalIncome,
+    totalNet: totalNet,
+    netPerMonth: totalNet / months,
+    effectiveRate: totalIncome > 0 ? totalTax / totalIncome : 0,
+    marginalRate: annualTax(Math.max(0, base * months) + 1) - annualTax(Math.max(0, base * months))
+  };
+}
+
+/* 年终奖：单独计税 vs 并入综合所得
+   bonus 年终奖 / wageTaxable 全年工资的应纳税所得额（已减 6 万、五险一金、专项附加） */
+function bonusCompare(opts) {
+  var bonus = Math.max(0, opts.bonus || 0);
+  var wageTaxable = Math.max(0, opts.wageTaxable || 0);
+
+  var wageTax = annualTax(wageTaxable);
+  var mr = monthRate(bonus / 12);
+  var bonusTaxSeparate = Math.max(0, bonus * mr.rate - mr.deduct);
+  var totalSeparate = wageTax + bonusTaxSeparate;
+
+  var totalMerged = annualTax(wageTaxable + bonus);
+
+  return {
+    wageTax: wageTax,
+    bonusTaxSeparate: bonusTaxSeparate,
+    separate: totalSeparate,
+    merged: totalMerged,
+    diff: totalSeparate - totalMerged,   // >0 说明并入更省
+    better: totalMerged < totalSeparate ? 'merged' : (totalMerged > totalSeparate ? 'separate' : 'same'),
+    rate: mr.rate,
+    deduct: mr.deduct
+  };
+}
+
+// 年终奖跳档点：多发 1 元，税会突然跳一截
+function bonusCliffs() {
+  // 单独计税的真实跳档点：按月度级距 × 12
+  var caps = [3000, 12000, 25000, 35000, 55000, 80000].map(function (c) { return c * 12; });
+  return caps.map(function (cap) {
+    var a = bonusCompare({ bonus: cap, wageTaxable: 0 });
+    var b = bonusCompare({ bonus: cap + 1, wageTaxable: 0 });
+    return { at: cap, jump: (b.separate - a.separate) - 1 };
+  });
+}
+
+/* 定投复利：每月月初投入 monthly，年化 rate，years 年 */
+function compound(opts) {
+  var monthly = Math.max(0, opts.monthly || 0);
+  var rate = opts.rate || 0;
+  var years = Math.max(0, opts.years || 0);
+  var inflation = opts.inflation || 0;
+
+  var i = rate / 12, n = Math.round(years * 12);
+  var fv;
+  if (n === 0) fv = 0;
+  else if (Math.abs(i) < 1e-12) fv = monthly * n;
+  else fv = monthly * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);  // 月初投入，多滚一期
+
+  var invested = monthly * n;
+  var realValue = fv / Math.pow(1 + inflation, years);
+  var realRate = (1 + rate) / (1 + inflation) - 1;
+
+  // 本金翻倍需要的年数（72 法则的精确版）
+  var doubleYears = rate > 0 ? Math.log(2) / Math.log(1 + rate) : Infinity;
+
+  return {
+    fv: fv,
+    invested: invested,
+    profit: fv - invested,
+    realValue: realValue,
+    realRate: realRate,
+    months: n,
+    doubleYears: doubleYears
+  };
+}
+
+/* 房贷：等额本息 vs 等额本金
+   principal 贷款本金（元）/ annualRate 年利率（小数，4.2% 传 0.042）/ years 年限 */
+function loanCompare(opts) {
+  var P = Math.max(0, opts.principal || 0);
+  var rate = Math.max(0, opts.annualRate || 0);
+  var years = Math.max(0.5, opts.years || 30);
+  var i = rate / 12, n = Math.round(years * 12);
+
+  // 等额本息
+  var m1 = i === 0 ? P / n : P * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1);
+  var total1 = m1 * n;
+
+  // 等额本金
+  var first = P / n + P * i;
+  var last = P / n + (P / n) * i;
+  var total2 = P + P * i * (n + 1) / 2;
+
+  return {
+    months: n,
+    equalPayment: { monthly: m1, first: m1, last: m1, total: total1, interest: total1 - P },
+    equalPrincipal: { monthly: first, first: first, last: last, total: total2, interest: total2 - P },
+    saveBy: total1 - total2,          // 等额本金省的利息
+    firstMonthGap: first - m1
+  };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = { annualTax: annualTax, monthRate: monthRate, payroll: payroll,
+    bonusCompare: bonusCompare, bonusCliffs: bonusCliffs, compound: compound, loanCompare: loanCompare };
+}
+
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n, d){ d = d == null ? 0 : d;
+    return Number(n).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+
+  function render(){
+    var bonus = +$('bonus').value || 0;
+    var salary = +$('salary').value || 0;
+    var social = +$('social').value || 0;
+    var special = +$('special').value || 0;
+    var wageTaxable = Math.max(0, salary - social - 60000 - special);
+
+    var r = bonusCompare({ bonus: bonus, wageTaxable: wageTaxable });
+
+    var diff = Math.abs(r.diff);
+    var same = Math.abs(r.diff) < 1;
+    $('diff').innerHTML = (same ? '差不多' : fmt(diff) + '<span>元</span>');
+    $('diffSub').textContent = same
+      ? '两种算法算出来几乎一样，随便选哪个都行。'
+      : (r.diff > 0
+          ? '并入综合所得更省，比分开发少交 ' + fmt(diff) + ' 元。'
+          : '单独计税更省，比并入少交 ' + fmt(diff) + ' 元。');
+
+    $('sepTotal').innerHTML = fmt(r.separate) + '<em>元</em>';
+    $('mergeTotal').innerHTML = fmt(r.merged) + '<em>元</em>';
+    $('bRate').innerHTML = (r.rate * 100).toFixed(0) + '<em>%</em>';
+    $('wageTax').innerHTML = fmt(r.wageTax) + '<em>元</em>';
+
+    var rows = '';
+    bonusCliffs().forEach(function(c){
+      if (c.at > 1000000) return;
+      rows += '<tr><td>' + fmt(c.at) + ' 元</td><td>' + fmt(c.jump + 1) + ' 元</td>' +
+        '<td><b>' + fmt(c.jump) + ' 元</b></td></tr>';
+    });
+    $('cliffs').innerHTML = rows;
+  }
+
+  ['bonus','salary','social','special'].forEach(function(id){
+    $(id).addEventListener('input', render);
+  });
+  render();
+})();
+
+</script>
+</body>
+</html>

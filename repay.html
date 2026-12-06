@@ -1079,6 +1079,22 @@
     
 
 
+
+    <div class="card" id="methodCompare" style="grid-column:1/-1">
+      <div class="card-head"><h2>等额本息 vs 等额本金</h2><div class="line"></div><span class="act">同额度 · 同期限 · 同利率</span></div>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi"><div class="k">总利息（本息法）</div><div class="v" id="mcI1">—</div><div class="c">每月还款额固定</div></div>
+        <div class="kpi good"><div class="k">总利息（本金法）</div><div class="v" id="mcI2">—</div><div class="c">前期还得多、逐月递减</div></div>
+        <div class="kpi"><div class="k">利息差额</div><div class="v" id="mcDiff">—</div><div class="c">等额本金省下的部分</div></div>
+      </div>
+      <div class="tbl" style="margin-top:14px">
+        <table>
+          <thead><tr><th>项目</th><th>等额本息</th><th>等额本金</th></tr></thead>
+          <tbody id="mcRows"></tbody>
+        </table>
+      </div>
+      <div class="hint" id="mcHint"></div>
+    </div>
   </section>
 
   <!-- ============ 策略 ============ -->
@@ -2075,6 +2091,66 @@ function toast(msg) {
   $('#guideX').addEventListener('click', function(){
     $('#guide').classList.remove('on');
     try{ localStorage.setItem('mortPlan.guide.v1','1'); }catch(e){}
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var fmt = function(n){ return Math.round(n).toLocaleString('zh-CN'); };
+  function calc(principal, ratePct, n){
+    var i = ratePct / 100 / 12;
+    var e1, total1;
+    if (i === 0) { e1 = principal / n; total1 = principal; }
+    else {
+      var k = Math.pow(1 + i, n);
+      e1 = principal * i * k / (k - 1);
+      total1 = e1 * n;
+    }
+    var principalPer = principal / n;
+    var total2 = principal + principal * i * (n + 1) / 2;
+    var first2 = principalPer + principal * i;
+    var last2 = principalPer + principalPer * i;
+    return { e1: e1, total1: total1, int1: total1 - principal,
+             total2: total2, int2: total2 - principal,
+             first2: first2, last2: last2 };
+  }
+  function renderMc(){
+    var p = parseFloat(document.getElementById('principal').value) * 10000;
+    var r = parseFloat(document.getElementById('rate').value);
+    var n = Math.round(parseFloat(document.getElementById('months').value));
+    if (!isFinite(p) || !isFinite(r) || !isFinite(n) || p <= 0 || n <= 0) return;
+    var c = calc(p, r, n), d = c.int1 - c.int2;
+    document.getElementById('mcI1').textContent = '¥' + fmt(c.int1);
+    document.getElementById('mcI2').textContent = '¥' + fmt(c.int2);
+    document.getElementById('mcDiff').textContent = '¥' + fmt(d);
+    document.getElementById('mcRows').innerHTML =
+      '<tr><td>月供</td><td>' + fmt(c.e1) + ' 元 × ' + n + ' 期</td><td>' +
+        fmt(c.first2) + ' → ' + fmt(c.last2) + ' 元</td></tr>' +
+      '<tr><td>总还款</td><td>' + fmt(c.total1) + ' 元</td><td>' + fmt(c.total2) + ' 元</td></tr>' +
+      '<tr><td>总利息</td><td>' + fmt(c.int1) + ' 元</td><td>' + fmt(c.int2) + ' 元</td></tr>' +
+      '<tr><td>首年月供压力</td><td>' + fmt(c.e1) + ' 元</td><td>' + fmt(c.first2) + ' 元（高 ' +
+        fmt(c.first2 - c.e1) + ' 元）</td></tr>';
+    document.getElementById('mcHint').innerHTML = d > 0
+      ? '同样借 ' + fmt(p / 10000) + ' 万、' + n + ' 期、年化 ' + r + '%，等额本金总共少付 <b>' +
+        fmt(d) + ' 元</b>利息，代价是头几年每月多还 ' + fmt(c.first2 - c.e1) + ' 元左右。' +
+        '手里现金宽裕、不打算提前还款的，选等额本金更省；现金流紧或可能提前还的，等额本息更从容。'
+      : '当前参数下两种方式利息持平。';
+  }
+  function boot(){
+    var orig = window.render;
+    if (typeof orig === 'function' && !orig.__mcWrapped){
+      var wrapped = function(){ var out = orig.apply(this, arguments); try{ renderMc(); }catch(e){} return out; };
+      wrapped.__mcWrapped = true;
+      window.render = wrapped;
+    }
+    renderMc();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  document.addEventListener('input', function(e){
+    var id = e.target && e.target.id;
+    if (id === 'principal' || id === 'rate' || id === 'months') renderMc();
   });
 })();
 </script>
