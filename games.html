@@ -69,11 +69,23 @@ h1 mark{background:linear-gradient(180deg,transparent 56%,var(--yellow) 56%,var(
 .hint{margin:14px 0 0;font-size:12px;color:#5b6a63;line-height:1.6}
 .status{margin:12px 0 0;font-size:13px;font-weight:700;min-height:20px}
 .g2,.minewrap,.canvaswrap{position:relative;max-width:430px;margin:0 auto}
-.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#e9e0cf;border:var(--line);
- border-radius:14px;padding:8px;aspect-ratio:1}
-.tile{border-radius:9px;background:rgba(255,255,255,.78);box-shadow:inset 0 0 0 1.5px rgba(24,36,32,.10);
- display:grid;place-items:center;font-weight:800;
- font-size:clamp(15px,4.6vw,26px);font-variant-numeric:tabular-nums;transition:background .12s,color .12s}
+.board{position:relative;background:#e9e0cf;border:var(--line);border-radius:14px;padding:8px;aspect-ratio:1}
+.b2bg{position:absolute;inset:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.b2bg i{background:rgba(255,255,255,.62);border-radius:9px;box-shadow:inset 0 0 0 1.5px rgba(24,36,32,.07)}
+.b2tiles{position:absolute;inset:8px;--gap:8px;--cell:calc((100% - var(--gap)*3)/4)}
+.tile{position:absolute;left:calc((var(--cell) + var(--gap)) * var(--x,0));
+ top:calc((var(--cell) + var(--gap)) * var(--y,0));
+ width:var(--cell);height:var(--cell);border-radius:9px;background:rgba(255,255,255,.78);
+ box-shadow:inset 0 0 0 1.5px rgba(24,36,32,.10);
+ display:grid;place-items:center;font-weight:800;will-change:left,top;
+ transition:left .13s cubic-bezier(.2,.8,.4,1),top .13s cubic-bezier(.2,.8,.4,1),background .12s,color .12s;
+ font-size:clamp(15px,4.6vw,26px);font-variant-numeric:tabular-nums}
+.tile.appear{animation:tileIn .16s ease both}
+.tile.pop{animation:tilePop .18s ease}
+@keyframes tileIn{from{transform:scale(.35);opacity:.2}to{transform:scale(1);opacity:1}}
+@keyframes tilePop{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+.flagbtn{margin-left:auto}
+.flagbtn.on{background:var(--violet);color:#fff}
 .tile[data-v="2"]{background:#eee4d2}
 .tile[data-v="4"]{background:#ede0c8}
 .tile[data-v="8"]{background:#f2b179;color:#fff}
@@ -230,7 +242,10 @@ body.lock{overflow:hidden}
           <button class="btn" id="r2" type="button">重新开始</button>
         </div>
         <div class="g2" id="g2wrap">
-          <div class="board" id="b2board"></div>
+          <div class="board" id="b2board">
+            <div class="b2bg" id="b2bg"></div>
+            <div class="b2tiles" id="b2tiles"></div>
+          </div>
           <div class="ov" id="ov2"><strong id="ov2t"></strong><button class="btn" id="ov2b" type="button">再来一局</button></div>
         </div>
         <p class="hint">方向键 / WASD 移动；手机上直接在棋盘上滑动。相同的数字碰在一起会合成更大的数。</p>
@@ -242,10 +257,11 @@ body.lock{overflow:hidden}
           <span class="score">已用<b id="mtime">0</b></span>
           <span class="score">最快<b id="mbest">--</b></span>
           <button class="btn" id="r3" type="button">重新开始</button>
+          <button class="btn flagbtn" id="mflag" type="button">🚩 插旗</button>
         </div>
         <div class="minewrap"><div class="mgrid" id="mgrid"></div></div>
         <p class="status" id="mstat"></p>
-        <p class="hint">第一次点开的格子保证不是雷。电脑上右键插旗，手机上按住不放插旗。数字表示周围八格里有几个雷。</p>
+        <p class="hint">第一次点开的格子保证不是雷。电脑上右键插旗；手机上点「🚩 插旗」进入插旗模式再点格子，也可以长按格子不放。数字表示周围八格里有几个雷。</p>
       </div>
 
       <div class="pane" id="p-snake">
@@ -284,6 +300,44 @@ function slideLine(a){
   while(out.length<n) out.push(0);
   return {line:out, gained:gained};
 }
+function slideTiles(cells,N,dir){
+  var pos={}, q;
+  for(q=0;q<cells.length;q++){ if(cells[q]) pos[cells[q].id]=q; }
+  var out=new Array(N*N).fill(null), moves=[], merged=[], gained=0, moved=false;
+  function lineIdx(l){
+    var a=[], j;
+    for(j=0;j<N;j++){
+      if(dir==='l') a.push(l*N+j);
+      else if(dir==='r') a.push(l*N+(N-1-j));
+      else if(dir==='u') a.push(j*N+l);
+      else a.push((N-1-j)*N+l);
+    }
+    return a;
+  }
+  for(var l=0;l<N;l++){
+    var order=lineIdx(l), vals=[];
+    for(var i=0;i<order.length;i++){ if(cells[order[i]]) vals.push(cells[order[i]]); }
+    var put=[];
+    for(i=0;i<vals.length;i++){
+      if(i+1<vals.length && vals[i].v===vals[i+1].v){
+        put.push({id:vals[i].id, v:vals[i].v*2, eat:vals[i+1].id});
+        gained += vals[i].v*2;
+        i++;
+      } else {
+        put.push({id:vals[i].id, v:vals[i].v, eat:null});
+      }
+    }
+    for(var j=0;j<put.length;j++){
+      var t=put[j], to=order[j], from=pos[t.id];
+      out[to]={id:t.id, v:t.v};
+      moves.push({id:t.id, from:from, to:to, v:t.v});
+      if(from!==to) moved=true;
+      if(t.eat){ merged.push({id:t.id, eat:t.eat, to:to}); moved=true; }
+    }
+  }
+  return {cells:out, moves:moves, merged:merged, gained:gained, moved:moved};
+}
+
 function moveGrid(g,n,dir){
   var out=g.slice(), gained=0, moved=false, k, j, line, res, p, v;
   function at(r,c){ return r*n+c; }
@@ -374,50 +428,105 @@ function loadBest(key){
 
 /* ---------------- 2048 ---------------- */
 var G2048=(function(){
-  var N=4, KEY='best2048', g=new Array(16).fill(0), score=0, dead=false, won=false, best=loadBest(KEY);
-  var board=$('#b2board'), tiles=[];
-  for(var i=0;i<16;i++){
-    var d=document.createElement('div'); d.className='tile'; board.appendChild(d); tiles.push(d);
-  }
-  function addTile(){
-    var empty=[], k;
-    for(k=0;k<16;k++) if(!g[k]) empty.push(k);
-    if(!empty.length) return;
-    var idx=empty[Math.floor(Math.random()*empty.length)];
-    g[idx]=Math.random()<0.9?2:4;
-  }
-  function paint(){
-    for(var k=0;k<16;k++){
-      var t=tiles[k], v=g[k];
-      t.textContent = v?v:'';
-      t.setAttribute('data-v', v?v:'');
-      t.className = v?(v>2048?'tile big':'tile'):'tile';
-      t.setAttribute('data-v', v?v:'');
-    }
+  var N=4, KEY='best2048', cells=new Array(16).fill(null), score=0, dead=false, won=false;
+  var best=loadBest(KEY), nextId=1, byId={}, pending={}, seq=0;
+  var layer=$('#b2tiles'), bg=$('#b2bg');
+  for(var i=0;i<16;i++) bg.appendChild(document.createElement('i'));
+
+  function values(){ return cells.map(function(c){ return c?c.v:0; }); }
+  function scores(){
     $('#s2').textContent=score;
     $('#b2').textContent=best;
     $('#best-g2048').textContent=best;
+  }
+  function setPos(el, idx){
+    el.style.setProperty('--x', idx%N);
+    el.style.setProperty('--y', Math.floor(idx/N));
+  }
+  function makeEl(t, idx, fresh){
+    var el=document.createElement('div');
+    el.className='tile'+(fresh?' appear':'')+(t.v>2048?' big':'');
+    el.dataset.v=String(t.v);
+    el.textContent=t.v;
+    setPos(el, idx);
+    layer.appendChild(el);
+    byId[t.id]=el;
+    return el;
+  }
+  function spawn(){
+    var empty=[], k;
+    for(k=0;k<16;k++) if(!cells[k]) empty.push(k);
+    if(!empty.length) return;
+    var idx=empty[Math.floor(Math.random()*empty.length)];
+    var t={id:nextId++, v:Math.random()<0.9?2:4};
+    cells[idx]=t;
+    makeEl(t, idx, true);
+  }
+  function dropPending(){
+    for(var id in pending){ var el=pending[id]; if(el&&el.parentNode) el.parentNode.removeChild(el); }
+    pending={};
   }
   function overlay(text){
     $('#ov2t').textContent=text;
     $('#ov2').classList.add('on');
   }
+  function paint(){
+    layer.innerHTML=''; byId={}; pending={};
+    for(var k=0;k<16;k++) if(cells[k]) makeEl(cells[k], k, false);
+    scores();
+  }
   function start(){
-    g=new Array(16).fill(0); score=0; dead=false; won=false;
+    cells=new Array(16).fill(null); score=0; dead=false; won=false; seq++;
+    layer.innerHTML=''; byId={}; pending={};
     $('#ov2').classList.remove('on');
-    addTile(); addTile(); paint();
+    spawn(); spawn(); scores();
   }
   function move(dir){
     if(dead) return;
-    var r=moveGrid(g,N,dir);
+    dropPending();
+    var r=slideTiles(cells,N,dir);
     if(!r.moved) return;
-    g=r.g; score+=r.gained; addTile(); paint();
-    if(!won && g.indexOf(2048)>=0){ won=true; overlay('凑到 2048 了！\n还能接着玩，继续冲 4096'); }
-    if(!canMove(g,N)){ dead=true; best=saveBest(KEY,score); paint(); overlay('没有可走的格子了\n本局 '+score+' 分'); }
-    else if(score>best){ best=score; paint(); }
+    cells=r.cells; score+=r.gained;
+    var my=++seq, val={};
+    r.moves.forEach(function(mv){
+      val[mv.id]=mv.v;
+      var el=byId[mv.id];
+      if(el) setPos(el, mv.to);
+    });
+    r.merged.forEach(function(m){
+      var el=byId[m.eat];
+      if(!el) return;
+      setPos(el, m.to);
+      pending[m.eat]=el;
+      delete byId[m.eat];
+    });
+    spawn();
+    scores();
+    setTimeout(function(){
+      if(my!==seq) return;
+      r.moves.forEach(function(mv){
+        var el=byId[mv.id];
+        if(!el) return;
+        if(String(val[mv.id])!==el.dataset.v){
+          el.dataset.v=String(val[mv.id]);
+          el.textContent=val[mv.id];
+          el.className='tile pop'+(val[mv.id]>2048?' big':'');
+        }
+      });
+      dropPending();
+    },135);
+    if(!won && cells.some(function(c){ return c && c.v>=2048; })){
+      won=true; overlay('凑到 2048 了！\n还能接着玩，继续冲 4096');
+    }
+    if(!canMove(values(),N)){
+      dead=true; best=saveBest(KEY,score); scores();
+      overlay('没有可走的格子了\n本局 '+score+' 分');
+    } else if(score>best){ best=score; scores(); }
   }
   $('#r2').addEventListener('click',start);
-  $('#ov2b').addEventListener('click',function(){ if(dead||won){ start(); } else { $('#ov2').classList.remove('on'); } });
+  $('#ov2b').addEventListener('click',function(){
+    if(dead||won) start(); else $('#ov2').classList.remove('on');
+  });
   attachSwipe($('#g2wrap'),move);
   start();
   return {
@@ -429,7 +538,7 @@ var G2048=(function(){
 
 /* ---------------- 扫雷 ---------------- */
 var Mines=(function(){
-  var N=9, M=10, KEY='bestmines', mines={}, opened={}, flags={}, started=false, dead=false, wonState=false;
+  var N=9, M=10, KEY='bestmines', mines={}, opened={}, flags={}, started=false, dead=false, wonState=false, flagMode=false;
   var secs=0, timer=null, cells=[];
   var grid=$('#mgrid');
   for(var i=0;i<N*N;i++){
@@ -510,23 +619,45 @@ var Mines=(function(){
     fmt();
   }
   cells.forEach(function(btn,i){
-    var lp=null, longPressed=false;
-    btn.addEventListener('pointerdown',function(){
+    var lp=null, sx=0, sy=0, longPressed=false;
+    function cancel(){ if(lp){ clearTimeout(lp); lp=null; } }
+    function press(x,y){
       if(dead) return;
-      longPressed=false;
-      clearTimeout(lp);
-      lp=setTimeout(function(){ longPressed=true; toggleFlag(i); },430);
-    });
-    function cancel(){ clearTimeout(lp); }
-    btn.addEventListener('pointerup',cancel);
-    btn.addEventListener('pointerleave',cancel);
-    btn.addEventListener('pointercancel',cancel);
-    btn.addEventListener('click',function(){
-      if(longPressed){ longPressed=false; return; }
+      longPressed=false; sx=x; sy=y; cancel();
+      lp=setTimeout(function(){ longPressed=true; lp=null; toggleFlag(i); },420);
+    }
+    btn.addEventListener('touchstart',function(e){
+      var t=e.touches[0]; if(t) press(t.clientX,t.clientY);
+    },{passive:true});
+    btn.addEventListener('touchmove',function(e){
+      if(!lp) return;
+      var t=e.touches[0];
+      if(!t || Math.abs(t.clientX-sx)>10 || Math.abs(t.clientY-sy)>10) cancel();
+    },{passive:true});
+    btn.addEventListener('touchend',cancel);
+    btn.addEventListener('touchcancel',cancel);
+    btn.addEventListener('mousedown',function(e){ if(e.button===0) press(e.clientX,e.clientY); });
+    btn.addEventListener('mouseup',cancel);
+    btn.addEventListener('mouseleave',cancel);
+    btn.addEventListener('click',function(e){
+      if(longPressed){ longPressed=false; e.preventDefault(); return; }
+      if(flagMode){ toggleFlag(i); return; }
       open(i);
     });
     btn.addEventListener('contextmenu',function(e){ e.preventDefault(); toggleFlag(i); });
   });
+  var flagBtn=$('#mflag');
+  function paintFlagBtn(){
+    flagBtn.classList.toggle('on',flagMode);
+    flagBtn.textContent=flagMode?'🚩 插旗中':'🚩 插旗';
+  }
+  flagBtn.addEventListener('click',function(){
+    flagMode=!flagMode;
+    paintFlagBtn();
+    if(flagMode) $('#mstat').textContent='插旗模式：点格子插旗，再点一次取消';
+    else $('#mstat').textContent='';
+  });
+  paintFlagBtn();
   $('#r3').addEventListener('click',reset);
   reset();
   return {
