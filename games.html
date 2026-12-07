@@ -71,7 +71,8 @@ h1 mark{background:linear-gradient(180deg,transparent 56%,var(--yellow) 56%,var(
 .g2,.minewrap,.canvaswrap{position:relative;max-width:430px;margin:0 auto}
 .board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#e9e0cf;border:var(--line);
  border-radius:14px;padding:8px;aspect-ratio:1}
-.tile{border-radius:9px;background:rgba(255,255,255,.5);display:grid;place-items:center;font-weight:800;
+.tile{border-radius:9px;background:rgba(255,255,255,.78);box-shadow:inset 0 0 0 1.5px rgba(24,36,32,.10);
+ display:grid;place-items:center;font-weight:800;
  font-size:clamp(15px,4.6vw,26px);font-variant-numeric:tabular-nums;transition:background .12s,color .12s}
 .tile[data-v="2"]{background:#eee4d2}
 .tile[data-v="4"]{background:#ede0c8}
@@ -111,6 +112,24 @@ canvas#snakecv{width:100%;aspect-ratio:1;display:block;background:#12201c;border
 .foot{margin:26px 0 44px;padding-top:16px;border-top:var(--line);display:flex;flex-wrap:wrap;gap:10px 18px;
  justify-content:space-between;align-items:center;font-size:12px;color:#5a6961}
 .foot a{color:var(--ink);font-weight:700}
+
+/* ---------- 全屏弹窗 ---------- */
+body.lock{overflow:hidden}
+.stage{position:fixed;inset:0;z-index:90;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+ background:rgba(24,36,32,.45);padding:26px 18px 40px}
+.stage.open{display:block}
+.sheet{background:#fff;border:var(--line);border-radius:20px;box-shadow:10px 10px 0 rgba(24,36,32,.9);
+ width:min(720px,100%);margin:0 auto;padding:15px 18px 20px;position:relative;
+ -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.sheethead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+ border-bottom:1.5px dashed rgba(24,36,32,.25);padding-bottom:11px;margin-bottom:15px}
+.sheethead h2{margin:0;font-size:19px;letter-spacing:.3px}
+.sheethead .tip{margin:3px 0 0;font-size:11.5px;color:#5b6a63;line-height:1.5}
+.close{font:inherit;font-weight:800;font-size:16px;line-height:1;cursor:pointer;background:var(--paper);
+ border:var(--line);border-radius:11px;width:40px;height:40px;flex:none;box-shadow:var(--shadow-sm);
+ display:grid;place-items:center;touch-action:manipulation}
+.close:active{transform:translate(1px,1px);box-shadow:none}
+.g2,.minewrap,.canvaswrap{touch-action:none;overscroll-behavior:contain}
 @media (max-width:760px){
  .shelf{grid-template-columns:1fr;gap:9px;margin:20px 0 14px}
  .cart{flex-direction:row;align-items:center;gap:11px;padding:11px 12px;border-radius:14px}
@@ -141,6 +160,17 @@ canvas#snakecv{width:100%;aspect-ratio:1;display:block;background:#12201c;border
  .cart-desc{display:none}
  .dpad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,50px)}
 }
+
+@media (max-width:760px){
+ .stage{padding:0;background:#fff}
+ .sheet{width:100%;min-height:100%;border-radius:0;border-left:0;border-right:0;box-shadow:none;
+  padding:0 13px 26px}
+ .sheethead{position:sticky;top:0;z-index:2;background:#fff;margin:0 -13px 13px;padding:11px 13px 10px;
+  box-shadow:0 1px 0 rgba(24,36,32,.14)}
+ .sheethead h2{font-size:17px}
+ .sheethead .tip{display:none}
+ .g2,.minewrap,.canvaswrap{max-width:min(94vw,430px)}
+}
 @media (prefers-reduced-motion:reduce){
  *{transition:none!important;animation:none!important}
 }
@@ -165,7 +195,7 @@ canvas#snakecv{width:100%;aspect-ratio:1;display:block;background:#12201c;border
   <section class="hero">
     <span class="kicker"><i></i>纯前端 · 不用注册 · 断网也能玩</span>
     <h1>三款小游戏，<br>打开<mark>就能玩</mark>。</h1>
-    <p class="lede">选一个开玩，最高分会存在你自己的浏览器里。全部离线运行，不联网、不上传、没有广告。</p>
+    <p class="lede">点一个开玩，会全屏弹出来，右上角 ✕ 或按 Esc 退出。最高分存在你自己的浏览器里，全部离线运行，不联网、不上传、没有广告。</p>
   </section>
 
   <div class="shelf">
@@ -186,8 +216,12 @@ canvas#snakecv{width:100%;aspect-ratio:1;display:block;background:#12201c;border
         </button>
   </div>
 
-  <section class="cabinet">
-    <div class="cabhead"><h2 id="cabtitle">2048</h2><p class="tip" id="cabtip"></p></div>
+  <div class="stage" id="stage">
+   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="cabtitle">
+    <div class="sheethead">
+      <div><h2 id="cabtitle">2048</h2><p class="tip" id="cabtip"></p></div>
+      <button class="close" id="mclose" type="button" aria-label="关闭">✕</button>
+    </div>
 
       <div class="pane" id="p-g2048">
         <div class="head">
@@ -231,7 +265,8 @@ canvas#snakecv{width:100%;aspect-ratio:1;display:block;background:#12201c;border
         </div>
         <p class="hint">方向键 / WASD 控制方向，手机可以直接滑动，也可以用下面的方向键。空格键暂停。</p>
       </div>
-  </section>
+   </div>
+  </div>
 
   <footer class="foot">
     <span>三个游戏都是<b>单文件、零依赖</b>，最高分只存在本机 localStorage。</span>
@@ -319,6 +354,9 @@ function attachSwipe(el,cb){
   el.addEventListener('touchstart',function(e){
     var t=e.touches[0]; sx=t.clientX; sy=t.clientY; live=true;
   },{passive:true});
+  el.addEventListener('touchmove',function(e){
+    if(live && e.cancelable) e.preventDefault();
+  },{passive:false});
   el.addEventListener('touchend',function(e){
     if(!live) return; live=false;
     var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
@@ -589,52 +627,87 @@ var Snake=(function(){
     turn:turn,
     start:start,
     resume:function(){
+      if(dead){ put(); $('#p4').textContent='暂停'; return; }
+      paused=false;
       put();
-      if(!dead && !paused && !timer) loop();
-      $('#p4').textContent = paused ? '继续' : '暂停';
+      if(!timer) loop();
+      $('#p4').textContent='暂停';
     },
     pause:function(){ if(!dead){ paused=true; $('#p4').textContent='继续'; } }
   };
 })();
 
-/* ---------------- 路由 ---------------- */
+/* ---------------- 路由 + 全屏弹窗 ---------------- */
 var META={
   g2048:['2048','方向键 / WASD 移动，手机上滑动棋盘'],
   mines:['扫雷','左键点开、右键插旗，手机上长按插旗'],
   snake:['贪吃蛇','方向键 / WASD / 滑动，手机可用下方方向键']
 };
+var STAGE=$('#stage'), sheet=$('#sheet'), isOpen=false;
+
 function show(id){
   if(!META[id]) id='g2048';
   $$('.pane').forEach(function(p){ p.classList.toggle('on', p.id==='p-'+id); });
-  $$('.cart').forEach(function(c, i){
+  $$('.cart').forEach(function(c){
     var on = c.dataset.game===id;
     c.classList.toggle('on', on);
-    var play = c.querySelector('.cart-play');
+    var play=c.querySelector('.cart-play');
     if(play) play.textContent = on ? '正在玩' : '开始';
   });
   $('#cabtitle').textContent=META[id][0];
   $('#cabtip').textContent=META[id][1];
   document.title='游戏厅 · '+META[id][0];
-  if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
   if(id!=='snake') Snake.pause();
 }
-$$('.cart').forEach(function(c){
-  c.addEventListener('click',function(){
-    var id=c.dataset.game;
-    if(id==='snake' && $('#p-snake').classList.contains('on')) Snake.resume();
-    show(id);
+
+function openGame(id){
+  if(!META[id]) id='g2048';
+  STAGE.classList.add('open');
+  document.body.classList.add('lock');
+  isOpen=true;
+  STAGE.scrollTop=0;
+  show(id);
+  if(id==='snake') Snake.resume();
+  if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
+  var c=$('#mclose'); if(c && c.focus) try{ c.focus({preventScroll:true}); }catch(err){ c.focus(); }
+}
+
+function closeGame(){
+  if(!isOpen) return;
+  isOpen=false;
+  STAGE.classList.remove('open');
+  document.body.classList.remove('lock');
+  Snake.pause();
+  $$('.cart').forEach(function(c){
+    c.classList.remove('on');
+    var play=c.querySelector('.cart-play'); if(play) play.textContent='开始';
   });
+  document.title='游戏厅 · 三个打开就能玩的小游戏';
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+}
+
+$$('.cart').forEach(function(c){
+  c.addEventListener('click',function(){ openGame(c.dataset.game); });
 });
-window.addEventListener('hashchange',function(){ show(location.hash.slice(1)); });
+$('#mclose').addEventListener('click',closeGame);
+STAGE.addEventListener('click',function(e){ if(e.target===STAGE) closeGame(); });
+STAGE.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+window.addEventListener('hashchange',function(){
+  var id=location.hash.slice(1);
+  if(META[id]) openGame(id); else closeGame();
+});
 document.addEventListener('keydown',function(e){
-  var k=e.key, map={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d',A:'l',D:'r',W:'u',S:'d'};
+  if(!isOpen) return;
+  var k=e.key;
+  if(k==='Escape'){ e.preventDefault(); closeGame(); return; }
+  var map={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d',A:'l',D:'r',W:'u',S:'d'};
   var active=$$('.pane.on').map(function(p){ return p.id; })[0];
   if(k===' ' && active==='p-snake'){ e.preventDefault(); $('#p4').click(); return; }
   if(!map[k]) return;
   if(active==='p-g2048'){ e.preventDefault(); G2048.key(map[k]); }
   else if(active==='p-snake'){ e.preventDefault(); Snake.turn(map[k]); }
 });
-show((location.hash||'#g2048').slice(1));
+if(META[(location.hash||'').slice(1)]) openGame(location.hash.slice(1));
 </script>
 </body>
 </html>
