@@ -199,6 +199,13 @@
   .cmp-sum b{color:#1f9b6c}
   /* 每年多还卡 */
   .yr-in{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px}
+  .yr-chart{margin:14px 0 6px;padding:12px 10px 6px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel-2)}
+  .yr-ct{font-size:11.5px;color:var(--muted);margin:0 2px 2px}
+  .yr-chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .yr-legend{display:flex;flex-wrap:wrap;gap:7px 18px;margin:10px 2px 2px;font-size:11.5px;color:var(--muted)}
+  .yr-legend span{white-space:nowrap}
+  .yr-legend i{display:inline-block;width:9px;height:9px;border-radius:2.5px;margin-right:5px}
+  .yr-legend b{color:var(--ink);font-variant-numeric:tabular-nums}
   .yr-in .lab{font-size:12.5px;color:var(--muted-2)}
   .yr-in input{width:84px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
   .yr-seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}
@@ -1143,6 +1150,32 @@
     </div>
 
 
+    <details class="fold" id="foldYearly">
+      <summary><h2>每年多还一点会怎样</h2><span class="fs" id="fsYearly">—</span><span class="cv">▾</span></summary>
+      <div class="fbody">
+        <div class="yr-in">
+          <span class="lab">每年能拿出</span>
+          <input id="yrAmt" type="number" inputmode="decimal" min="0" max="2000" step="1" value="5" oninput="setYearlyAmt(this.value)">
+          <span class="lab">万 提前还</span>
+          <span class="yr-seg">
+            <button type="button" data-yrmode="shorten" class="on" onclick="setYearlyMode('shorten')">缩短期限</button>
+            <button type="button" data-yrmode="reduce" onclick="setYearlyMode('reduce')">降低月供</button>
+          </span>
+        </div>
+        <div id="yrBody"></div>
+      </div>
+    </details><details class="fold" id="foldMethod">
+      <summary><h2>等额本息 vs 等额本金</h2><span class="fs" id="fsMethod">—</span><span class="cv">▾</span></summary>
+      <div class="fbody">
+        <div class="tbl">
+          <table>
+            <thead><tr><th>项目</th><th>等额本息</th><th>等额本金</th></tr></thead>
+            <tbody id="mcRows"></tbody>
+          </table>
+        </div>
+        <div class="hint" id="mcHint"></div>
+      </div>
+    </details>
     <details class="fold" id="foldWorth">
       <summary><h2>值不值得提前还</h2><span class="fs" id="fsWorth">—</span><span class="cv">▾</span></summary>
       <div class="fbody">
@@ -1175,33 +1208,7 @@
       </div>
     </details>
 
-    <details class="fold" id="foldMethod">
-      <summary><h2>等额本息 vs 等额本金</h2><span class="fs" id="fsMethod">—</span><span class="cv">▾</span></summary>
-      <div class="fbody">
-        <div class="tbl">
-          <table>
-            <thead><tr><th>项目</th><th>等额本息</th><th>等额本金</th></tr></thead>
-            <tbody id="mcRows"></tbody>
-          </table>
-        </div>
-        <div class="hint" id="mcHint"></div>
-      </div>
-    </details>
-    <details class="fold" id="foldYearly">
-      <summary><h2>每年多还一点会怎样</h2><span class="fs" id="fsYearly">—</span><span class="cv">▾</span></summary>
-      <div class="fbody">
-        <div class="yr-in">
-          <span class="lab">每年能拿出</span>
-          <input id="yrAmt" type="number" inputmode="decimal" min="0" max="2000" step="1" value="5" oninput="setYearlyAmt(this.value)">
-          <span class="lab">万 提前还</span>
-          <span class="yr-seg">
-            <button type="button" data-yrmode="shorten" class="on" onclick="setYearlyMode('shorten')">缩短期限</button>
-            <button type="button" data-yrmode="reduce" onclick="setYearlyMode('reduce')">降低月供</button>
-          </span>
-        </div>
-        <div id="yrBody"></div>
-      </div>
-    </details>
+    
   </section>
 
   <!-- ============ 策略 ============ -->
@@ -1433,6 +1440,86 @@ function setYearlyMode(m) {
   renderYearly();
 }
 
+/* ---------- 每年多还：累计利息折线 ---------- */
+function yearlyTrack(P, ratePct, months, method, yearly, mode) {
+  const res = simYearly(P, ratePct, months, method, yearly, mode);
+  const pts = [{ x: 0, y: 0 }];
+  let cum = 0;
+  for (let k = 0; k < res.rows.length; k++) {
+    cum += res.rows[k].interest;
+    if ((k + 1) % 12 === 0) pts.push({ x: (k + 1) / 12, y: cum });
+  }
+  const endYear = res.rows.length / 12;
+  const last = pts[pts.length - 1];
+  if (Math.abs(last.x - endYear) > 0.01) pts.push({ x: endYear, y: cum });
+  return { pts, total: res.interest, months: res.rows.length, endYear };
+}
+
+function makeYearlySeries(P, rate, months, method, yr, mode) {
+  const cols = ['#9aa0a6', '#3d6bff', '#ff6b4a', '#17a673'];
+  const tiers = [];
+  [0, 1, 2, 3].forEach((k) => {
+    const v = yr * k;
+    if (v > P) return;
+    if (tiers.some((t) => Math.abs(t - v) < 1)) return;
+    tiers.push(v);
+  });
+  return tiers.map((v, idx) => {
+    const t = yearlyTrack(P, rate, months, method, v, mode);
+    return Object.assign(t, {
+      yearly: v,
+      name: v === 0 ? '不额外还' : '每年 ' + fmt0(v / 10000) + ' 万',
+      color: cols[idx % cols.length]
+    });
+  });
+}
+
+function yrChartHtml(series) {
+  if (!series.length) return '';
+  const host = document.getElementById('yrBody');
+  const avail = Math.max(300, Math.min(860, (host ? host.clientWidth : 640) - 22));
+  const narrow = avail < 520;
+  const W = avail, H = Math.round(narrow ? Math.max(230, avail * 0.72) : Math.min(360, Math.max(280, avail * 0.42)));
+  const fs = narrow ? 10 : 10.5;
+  const pl = narrow ? 40 : 58, pr = narrow ? 62 : 92, pt = narrow ? 22 : 26, pb = narrow ? 26 : 30;
+  const iw = W - pl - pr, ih = H - pt - pb;
+  const maxY = Math.max.apply(null, series.map((s) => s.total)) || 1;
+  const maxX = Math.max.apply(null, series.map((s) => s.endYear)) || 1;
+  const X = (x) => pl + (x / maxX) * iw;
+  const Y = (y) => pt + (1 - y / maxY) * ih;
+  const money = (v) => (v >= 10000 ? (v / 10000).toFixed(0) + '万' : fmt0(v));
+
+  let grid = '';
+  const gn = narrow ? 3 : 4;
+  for (let k = 0; k <= gn; k++) {
+    const val = maxY * k / gn, yy = Y(val);
+    grid += `<line x1="${pl}" y1="${yy.toFixed(1)}" x2="${(pl + iw).toFixed(1)}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`
+      + `<text x="${(pl - 6).toFixed(1)}" y="${(yy + fs * 0.35).toFixed(1)}" text-anchor="end" font-size="${fs}" fill="var(--muted)">${k === 0 ? '0' : money(val)}</text>`;
+  }
+  const stepX = Math.max(1, Math.round(maxX / (narrow ? 4 : 5)));
+  const ticks = [];
+  for (let x = 0; x < maxX - 0.001; x += stepX) ticks.push(x);
+  ticks.push(maxX);
+  ticks.forEach((x) => {
+    grid += `<text x="${X(x).toFixed(1)}" y="${(H - pb + fs + 6).toFixed(1)}" text-anchor="middle" font-size="${fs}" fill="var(--muted)">${x.toFixed(x % 1 && !narrow ? 1 : 0)}${narrow ? '年' : ' 年'}</text>`;
+  });
+
+  let lines = '';
+  series.forEach((s) => {
+    const d = s.pts.map((q, i) => (i ? 'L' : 'M') + X(q.x).toFixed(1) + ',' + Y(q.y).toFixed(1)).join(' ');
+    lines += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${narrow ? 2 : 2.4}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const ex = X(s.endYear), ey = Y(s.total);
+    lines += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${narrow ? 3 : 3.6}" fill="${s.color}"/>`;
+    if (!narrow) {
+      lines += `<text x="${(ex + 7).toFixed(1)}" y="${(ey - 3).toFixed(1)}" font-size="${fs}" font-weight="700" fill="${s.color}">${money(s.total)}</text>`;
+      lines += `<text x="${(ex + 7).toFixed(1)}" y="${(ey + fs + 1).toFixed(1)}" font-size="${fs - 0.5}" fill="var(--muted)">${s.months}期</text>`;
+    }
+  });
+
+  const legend = series.map((s) => `<span><i style="background:${s.color}"></i>${s.name} · <b>¥${fmt0(s.total)}</b> · ${(s.months / 12).toFixed(1)} 年还完</span>`).join('');
+  return `<div class="yr-chart"><div class="yr-ct">累计已经付掉的利息</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="不同每年多还金额的累计利息对比">${grid}${lines}</svg></div><div class="yr-legend">${legend}</div>`;
+}
+
 function renderYearly() {
   const box = document.getElementById('yrBody');
   const fsEl = document.getElementById('fsYearly');
@@ -1482,7 +1569,8 @@ function renderYearly() {
       <div class="stk-vl"><b>${r.v} 期</b><span>${(r.v / 12).toFixed(1)} 年</span></div>
     </div>`).join('');
 
-  box.innerHTML = `<div class="yr-big">${bigTxt}</div>
+  const chart = yrChartHtml(makeYearlySeries(P, rate, months, S.method, yr, YR.mode));
+  box.innerHTML = `<div class="yr-big">${bigTxt}</div>${chart}
     <div class="cmp">${bars}</div>
     <div class="stk" style="margin-top:6px">${tbars}</div>
     <div class="hint" style="margin-top:10px">按「每年年初多还一笔、金额不变」估算，多还的钱先冲本金；假设利率 ${rate}% 全程不变、没有违约金。${YR.mode === 'shorten' ? '现在是「缩短期限」：月供不变，年限变短，省息最多。' : (res.months < base.months ? '现在是「降低月供」：月供一路下降，余额小于当年多还的钱时会直接结清（这里第 ' + res.months + ' 期结清）。' : '现在是「降低月供」：期数不变，每月压力变小。')}</div>`;
@@ -2458,6 +2546,11 @@ function toast(msg) {
     var t=e.target.closest ? e.target.closest('[data-combo="1"]') : null;
     if(t) setOpen(true);
   });
+})();
+
+(function(){
+  var t=null;
+  window.addEventListener('resize', function(){ clearTimeout(t); t=setTimeout(function(){ if (typeof renderYearly === 'function') renderYearly(); }, 200); });
 })();
 </script>
 </body>
