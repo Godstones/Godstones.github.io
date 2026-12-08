@@ -296,7 +296,7 @@
     .tbl-cap .m-only{display:none}
     .btns{gap:12px;margin-top:16px}
     .btn{min-height:46px;font-size:13.5px}
-    .btns .btn{max-width:340px}
+    .btns .btn{max-width:none}
     .hero{padding:22px;border-radius:20px}
     .hero-v{font-size:clamp(38px,3.4vw,50px)}
     .params{font-size:12.5px;padding:10px 14px}
@@ -623,12 +623,10 @@
   .kpis{gap:10px}
   .kpi{
     border-radius:16px;border:1px solid rgba(25,17,34,.06);padding:12px 13px;
-    background:var(--tint-a);
+    background:color-mix(in srgb,var(--panel) 86%,var(--tint-a));
     box-shadow:0 1px 0 rgba(255,255,255,.45) inset;
   }
-  .kpi:nth-child(2){background:var(--tint-b)}
-  .kpi:nth-child(3){background:var(--tint-c)}
-  .kpi:nth-child(4){background:var(--tint-d)}
+  .kpi .v{color:var(--text)}
   .kpi .k{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--muted-2)}
   .kpi .v{font-size:clamp(17px,4.8vw,20px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
   .kpi .c{font-size:10px;color:var(--muted)}
@@ -765,6 +763,18 @@
     background:color-mix(in srgb,var(--text) 6%,transparent);
     color:var(--text);border-color:var(--line-2);box-shadow:none;
   }
+  /* 墨色按钮：动作，区别于朱红的“当前选中” */
+  .btn.ink{
+    background:linear-gradient(140deg,#3B2519,#211309);border-color:transparent;
+    color:#FFF1E1;letter-spacing:.02em;
+    box-shadow:0 14px 26px -16px rgba(33,19,9,.72),0 1px 0 rgba(255,255,255,.16) inset;
+  }
+  .btn.ink:hover{filter:brightness(1.12);background:linear-gradient(140deg,#472D1E,#2A180C)}
+  html[data-theme="dark"] .btn.ink{
+    background:linear-gradient(140deg,#F6E7D6,#E0C6AB);color:#2A1A0F;
+    box-shadow:0 14px 26px -18px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.5) inset;
+  }
+  html[data-theme="dark"] .btn.ink:hover{filter:brightness(.96);background:linear-gradient(140deg,#FFF1E1,#EBD5BC)}
 
   /* ---------- 提示 / 说明 ---------- */
   .warn{
@@ -885,6 +895,7 @@
     .verdict .vs{font-size:18px}
     .hero-v{letter-spacing:-.03em}
     .tabs .seg{border-radius:15px}
+    .sub .x-link{display:none}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -919,7 +930,7 @@
   <header>
     <div class="brand">
       <h1><span class="dot"></span>提前还款策略师</h1>
-      <div class="sub">150 万贷款 · 30 万怎么还最划算 · <a href="index.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">返回首页</a> · <a href="nav.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">AI 星图</a></div>
+      <div class="sub"><span id="subLine">提前还，怎么还最划算</span><span class="x-link"> · <a href="index.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">返回首页</a> · <a href="nav.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">AI 星图</a></span></div>
     </div>
     <button class="icon-btn" id="shareBtn" title="复制分享链接" aria-label="复制分享链接">🔗</button>
     <button class="icon-btn" id="resetBtn" title="恢复默认" aria-label="恢复默认">↺</button>
@@ -947,9 +958,8 @@
       <div class="kpis" id="kpis"></div>
       <div class="warn hidden" id="warnBox"></div>
       <div class="btns">
-        <button class="btn ghost" data-goto="strategies">看全部策略</button>
-        <button class="btn ghost" data-goto="charts">看图对比</button>
-        <button class="btn primary" id="shotBtn">存成图片</button>
+        <button class="btn ghost compute" data-goto="charts">看详细对比 →</button>
+        <button class="btn ink" id="shotBtn">存成图片</button>
       </div>
       <div class="lbl" style="margin-top:16px">优先考虑</div>
       <div class="seg" id="goalSeg">
@@ -1477,6 +1487,8 @@ function render() {
   renderCharts(all, rec, sel);
   renderDetail(all, sel, rec);
   renderWorth(all, rec);
+  const subEl = document.getElementById('subLine');
+  if (subEl) subEl.textContent = fmt0(S.principal) + ' 万贷款 · ' + fmt0(S.prepay) + ' 万提前还款';
   syncHash();
 }
 
