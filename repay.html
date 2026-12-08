@@ -1757,8 +1757,8 @@ function renderWorth(all, rec) {
   if (fsW) {
     if (!prepayAmt) fsW.textContent = '填了提前还款金额才有结论';
     else if (irr == null || !isFinite(irr) || Math.abs(irr) > 60) fsW.textContent = '等效收益不稳定，展开看说明';
-    else if (irr > inv + 0.01) fsW.innerHTML = '等效 <b>' + irr.toFixed(2) + '%</b> vs 理财 ' + inv.toFixed(1) + '% → <b class="good">更该提前还</b>';
-    else if (inv > irr + 0.01) fsW.innerHTML = '等效 <b>' + irr.toFixed(2) + '%</b> vs 理财 ' + inv.toFixed(1) + '% → 理财更划算';
+    else if (irr > inv + 0.01) fsW.innerHTML = '等效 <b>' + irr.toFixed(2) + '%</b> &gt; 理财 ' + inv.toFixed(1) + '%';
+    else if (inv > irr + 0.01) fsW.innerHTML = '等效 <b>' + irr.toFixed(2) + '%</b> &lt; 理财 ' + inv.toFixed(1) + '%';
     else fsW.textContent = '两者打平，看流动性';
   }
 
