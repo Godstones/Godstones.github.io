@@ -101,6 +101,18 @@
   @media (min-width:520px){ .kpis{grid-template-columns:repeat(4,1fr)} }
   .kpis.k3{grid-template-columns:repeat(3,1fr)}
   @media (max-width:559px){ .kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .fold{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);margin:12px 0;box-shadow:var(--shadow);overflow:hidden}
+  .fold>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:15px 18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary h2{font-size:14.5px;font-weight:700;margin:0;flex:0 0 auto;white-space:nowrap}
+  .fold>summary .fs{flex:1 1 auto;min-width:0;font-size:12px;color:var(--muted-2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fold>summary .cv{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;color:var(--muted);transition:transform .22s ease}
+  .fold[open]>summary{border-bottom:1px solid var(--line)}
+  .fold[open]>summary .cv{transform:rotate(180deg)}
+  .fold>.fbody{padding:14px 18px 18px}
+  .fold>.fbody .card-head{display:none}
+  .fold>.fbody .worth-wrap{margin-top:0;padding-top:0;border-top:0}
+  #page-overview > .fold{grid-column:1/-1}
   .kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 12px;min-width:0}
   .kpi .k{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .kpi .v{font-size:clamp(16px,4.6vw,19px);font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -227,10 +239,11 @@
     #page-strategies > .params,#page-charts > .params,#page-detail > .params{grid-column:1/-1}
 
     /* 概览：左参数、右结论 */
-    #page-overview.page.on{grid-template-columns:420px minmax(0,1fr)}
-    #page-overview > .card:nth-child(1){grid-column:2;grid-row:1}
-    #page-overview > .card:nth-child(2){grid-column:1;grid-row:1}
-    #page-overview .fields{grid-template-columns:1fr;gap:14px}
+    #page-overview.page.on{grid-template-columns:minmax(0,1fr);gap:14px}
+    #page-overview > .card,#page-overview > .fold{grid-column:1/-1}
+    #page-overview .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+    #page-overview .verdict .vs{font-size:22px}
+    #page-overview .kpis{grid-template-columns:repeat(4,1fr)}
 
     /* 策略：参数条通栏，列表两栏 */
     #page-strategies.page.on{grid-template-columns:minmax(0,1fr)}
@@ -904,7 +917,7 @@
   </header>
 
   <div class="guide" id="guide">
-    <span>三步：<b>① 改「你的贷款」三个数字</b> → <b>② 右边看推荐</b> → <b>③ 点「存成图片」</b>发家人</span>
+    <span>三步：<b>① 改「你的贷款」三个数字</b> → <b>② 看推荐的还法</b> → <b>③ 点「存成图片」</b>发家人</span>
     <button class="guide-x" id="guideX" aria-label="关闭引导">×</button>
   </div>
   <nav class="tabs">
@@ -935,34 +948,8 @@
         <button class="seg-item on" data-goal="balanced">两者兼顾<small>推荐</small></button>
       </div>
       <div class="hint" id="goalHint"></div>
-      <div class="worth-wrap" id="worthCard">
-        <div class="card-head"><h2>值不值得提前还</h2><div class="line"></div><span class="act">理财视角</span></div>
-      <div class="wt">
-        <div>
-          <div class="wt-k">提前还款的等效年化</div>
-          <div class="wt-v"><span id="worthIrr">—</span><small>%</small></div>
-          <div class="wt-c" id="worthIrrCap">把这笔钱还进去，相当于锁定这个无风险收益</div>
-        </div>
-        <div>
-          <div class="lbl">你的理财年化</div>
-          <div class="wt-input"><input id="invRate" type="number" inputmode="decimal" min="0" max="15" step="0.1"><span class="unit">%</span></div>
-          <div class="quick" id="invQuick">
-            <button class="q" data-inv="2">2%</button>
-            <button class="q" data-inv="3">3%</button>
-            <button class="q" data-inv="4">4%</button>
-            <button class="q" data-inv="5">5%</button>
-          </div>
-        </div>
-      </div>
-      <div class="worth-bar">
-        <div class="wb-row"><span>提前还</span><div class="wb-tr"><i id="wbPre" style="width:0%"></i></div><b id="wbPreV">—</b></div>
-        <div class="wb-row"><span>去理财</span><div class="wb-tr"><i class="inv" id="wbInv" style="width:0%"></i></div><b id="wbInvV">—</b></div>
-      </div>
-      <div class="worth-verdict" id="worthVerdict">—</div>
-      <div class="worth-extra" id="worthExtra"></div>
-      <div class="hint" id="worthHint"></div>
-      </div>
     </div>
+
 
     <div class="card">
       <div class="card-head"><h2>你的贷款</h2><div class="line"></div></div>
@@ -1082,21 +1069,50 @@
 
 
 
-    <div class="card" id="methodCompare" style="grid-column:1/-1">
-      <div class="card-head"><h2>等额本息 vs 等额本金</h2><div class="line"></div><span class="act">同额度 · 同期限 · 同利率</span></div>
-      <div class="kpis k3">
-        <div class="kpi"><div class="k">总利息（本息法）</div><div class="v" id="mcI1">—</div><div class="c">每月还款额固定</div></div>
-        <div class="kpi good"><div class="k">总利息（本金法）</div><div class="v" id="mcI2">—</div><div class="c">前期还得多、逐月递减</div></div>
-        <div class="kpi"><div class="k">利息差额</div><div class="v" id="mcDiff">—</div><div class="c">等额本金省下的部分</div></div>
+    <details class="fold" id="foldWorth">
+      <summary><h2>值不值得提前还</h2><span class="fs" id="fsWorth">—</span><span class="cv">▾</span></summary>
+      <div class="fbody">
+        <div class="worth-wrap" id="worthCard">
+      <div class="wt">
+        <div>
+          <div class="wt-k">提前还款的等效年化</div>
+          <div class="wt-v"><span id="worthIrr">—</span><small>%</small></div>
+          <div class="wt-c" id="worthIrrCap">把这笔钱还进去，相当于锁定这个无风险收益</div>
+        </div>
+        <div>
+          <div class="lbl">你的理财年化</div>
+          <div class="wt-input"><input id="invRate" type="number" inputmode="decimal" min="0" max="15" step="0.1"><span class="unit">%</span></div>
+          <div class="quick" id="invQuick">
+            <button class="q" data-inv="2">2%</button>
+            <button class="q" data-inv="3">3%</button>
+            <button class="q" data-inv="4">4%</button>
+            <button class="q" data-inv="5">5%</button>
+          </div>
+        </div>
       </div>
-      <div class="tbl" style="margin-top:14px">
-        <table>
-          <thead><tr><th>项目</th><th>等额本息</th><th>等额本金</th></tr></thead>
-          <tbody id="mcRows"></tbody>
-        </table>
+      <div class="worth-bar">
+        <div class="wb-row"><span>提前还</span><div class="wb-tr"><i id="wbPre" style="width:0%"></i></div><b id="wbPreV">—</b></div>
+        <div class="wb-row"><span>去理财</span><div class="wb-tr"><i class="inv" id="wbInv" style="width:0%"></i></div><b id="wbInvV">—</b></div>
       </div>
-      <div class="hint" id="mcHint"></div>
-    </div>
+      <div class="worth-verdict" id="worthVerdict">—</div>
+      <div class="worth-extra" id="worthExtra"></div>
+      <div class="hint" id="worthHint"></div>
+      </div>
+      </div>
+    </details>
+
+    <details class="fold" id="foldMethod">
+      <summary><h2>等额本息 vs 等额本金</h2><span class="fs" id="fsMethod">—</span><span class="cv">▾</span></summary>
+      <div class="fbody">
+        <div class="tbl">
+          <table>
+            <thead><tr><th>项目</th><th>等额本息</th><th>等额本金</th></tr></thead>
+            <tbody id="mcRows"></tbody>
+          </table>
+        </div>
+        <div class="hint" id="mcHint"></div>
+      </div>
+    </details>
   </section>
 
   <!-- ============ 策略 ============ -->
@@ -1423,6 +1439,21 @@ function showPage(name) {
 }
 
 /* ===================== 渲染 ===================== */
+(function initFolds(){
+  var KEY = 'mortPlan.fold.v1';
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  ['foldWorth', 'foldMethod'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.open = !!st[id];
+    el.addEventListener('toggle', function () {
+      st[id] = el.open;
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    });
+  });
+})();
+
 function render() {
   const all = buildAll(S);
   const rec = recommend(all, S.goal);
@@ -1720,6 +1751,15 @@ function renderWorth(all, rec) {
     v.innerHTML = `理财年化 <b>${inv.toFixed(1)}%</b> 高于提前还的等效 <b>${irr.toFixed(2)}%</b>，<b class="warnc">拿去做理财更划算</b>：净现值 <b>−¥${fmt0(Math.abs(npv))}</b>。前提是这笔钱能稳定拿到 ${inv.toFixed(1)}% 且随时能取。`;
   } else {
     v.innerHTML = '两者几乎打平（差不到 0.01 个点），按手上的流动性决定就行。';
+  }
+
+  const fsW = $('#fsWorth');
+  if (fsW) {
+    if (!prepayAmt) fsW.textContent = '填了提前还款金额才有结论';
+    else if (irr == null || !isFinite(irr) || Math.abs(irr) > 60) fsW.textContent = '等效收益不稳定，展开看说明';
+    else if (irr > inv + 0.01) fsW.innerHTML = '等效 <b>' + irr.toFixed(2) + '%</b> vs 理财 ' + inv.toFixed(1) + '% → <b class="good">更该提前还</b>';
+    else if (inv > irr + 0.01) fsW.innerHTML = '等效 <b>' + irr.toFixed(2) + '%</b> vs 理财 ' + inv.toFixed(1) + '% → 理财更划算';
+    else fsW.textContent = '两者打平，看流动性';
   }
 
   const extra = $('#worthExtra');
@@ -2123,9 +2163,8 @@ function toast(msg) {
     var n = Math.round(parseFloat(document.getElementById('months').value));
     if (!isFinite(p) || !isFinite(r) || !isFinite(n) || p <= 0 || n <= 0) return;
     var c = calc(p, r, n), d = c.int1 - c.int2;
-    document.getElementById('mcI1').textContent = '¥' + fmt(c.int1);
-    document.getElementById('mcI2').textContent = '¥' + fmt(c.int2);
-    document.getElementById('mcDiff').textContent = '¥' + fmt(d);
+    var fsM = document.getElementById('fsMethod');
+    if (fsM) fsM.innerHTML = d > 0 ? '本金法少付 ¥' + fmt(d) + ' 利息' : '两种方式利息持平';
     document.getElementById('mcRows').innerHTML =
       '<tr><td>月供</td><td>' + fmt(c.e1) + ' 元 × ' + n + ' 期</td><td>' +
         fmt(c.first2) + ' → ' + fmt(c.last2) + ' 元</td></tr>' +
