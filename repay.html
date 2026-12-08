@@ -756,6 +756,16 @@
   }
   .btn.primary:hover{filter:brightness(1.06);background:linear-gradient(135deg,var(--fill-a),var(--fill-b))}
 
+  /* 幽灵按钮：跳转类，无填充，不抢当前状态的主色 */
+  .btn.ghost{
+    background:transparent;border-color:var(--line);color:var(--muted);
+    font-weight:600;box-shadow:none;
+  }
+  .btn.ghost:hover{
+    background:color-mix(in srgb,var(--text) 6%,transparent);
+    color:var(--text);border-color:var(--line-2);box-shadow:none;
+  }
+
   /* ---------- 提示 / 说明 ---------- */
   .warn{
     background:color-mix(in srgb,var(--warn) 10%,transparent);
@@ -937,9 +947,9 @@
       <div class="kpis" id="kpis"></div>
       <div class="warn hidden" id="warnBox"></div>
       <div class="btns">
-        <button class="btn" data-goto="strategies">看全部策略</button>
-        <button class="btn primary" data-goto="charts">看图对比</button>
-        <button class="btn" id="shotBtn">存成图片</button>
+        <button class="btn ghost" data-goto="strategies">看全部策略</button>
+        <button class="btn ghost" data-goto="charts">看图对比</button>
+        <button class="btn primary" id="shotBtn">存成图片</button>
       </div>
       <div class="lbl" style="margin-top:16px">优先考虑</div>
       <div class="seg" id="goalSeg">
