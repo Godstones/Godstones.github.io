@@ -161,6 +161,55 @@
   .hbar-row .vl{width:62px;flex:0 0 auto;font-size:11.5px;font-variant-numeric:tabular-nums;text-align:right;color:var(--muted-2)}
   .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:var(--muted)}
   .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+  /* ===== 对比图（v2） ===== */
+  .cmp{margin-top:6px}
+  .cmp-row{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;border-radius:8px}
+  .cmp-row .cmp-lb{flex:0 0 104px;font-size:11.5px;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+  .cmp-row .cmp-tr{flex:1;height:24px;background:var(--panel-2);border:1px solid var(--line);border-radius:7px;position:relative;overflow:hidden}
+  .cmp-row .cmp-tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#6c8cff,#8a7bff)}
+  .cmp-row .cmp-vl{flex:0 0 88px;text-align:right;font-variant-numeric:tabular-nums;line-height:1.25}
+  .cmp-row .cmp-vl b{display:block;font-size:12px;color:var(--text);font-weight:600}
+  .cmp-row .cmp-vl span{display:block;font-size:10px;color:var(--muted-2)}
+  .cmp-row.rec .cmp-tr i{background:linear-gradient(90deg,#3ddc97,#2bb98a)}
+  .cmp-row.rec .cmp-vl span{color:#1f9b6c}
+  .cmp-row.sel .cmp-lb{color:var(--text);font-weight:600}
+  .cmp-row.sel .cmp-tr{box-shadow:0 0 0 2px rgba(108,140,255,.45)}
+  .cmp-row.cost .cmp-tr i{background:linear-gradient(90deg,#ffa07a,#ff7a59)}
+  .cmp-row.cost.zero .cmp-tr i{background:linear-gradient(90deg,#c8c2d4,#aea6bd)}
+  .cmp-row.cost.minus .cmp-tr i{background:linear-gradient(90deg,#3ddc97,#2bb98a)}
+  .stk-row{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
+  .stk-row .stk-lb{flex:0 0 104px;font-size:11.5px;color:var(--muted-2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stk-row .stk-tr{flex:1;height:24px;display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel-2)}
+  .stk-row .stk-tr i{display:block;height:100%}
+  .stk-row .stk-tr i.past{background:repeating-linear-gradient(45deg,rgba(120,112,140,.30),rgba(120,112,140,.30) 5px,rgba(120,112,140,.14) 5px,rgba(120,112,140,.14) 10px)}
+  .stk-row .stk-tr i.left{background:linear-gradient(90deg,#6c8cff,#8a7bff)}
+  .stk-row.rec .stk-tr i.left{background:linear-gradient(90deg,#3ddc97,#2bb98a)}
+  .stk-row.sel .stk-lb{color:var(--text);font-weight:600}
+  .stk-row.sel .stk-tr{box-shadow:0 0 0 2px rgba(108,140,255,.45)}
+  .stk-row .stk-vl{flex:0 0 88px;text-align:right;font-size:11px;color:var(--muted-2);font-variant-numeric:tabular-nums;line-height:1.25}
+  .stk-row .stk-vl b{display:block;font-size:12px;color:var(--text)}
+  .cmp-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:11px;color:var(--muted-2)}
+  .cmp-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .cmp-sum{margin:0 0 10px;padding:10px 12px;border-left:3px solid #2bb98a;background:var(--panel-2);border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.65;color:var(--text)}
+  .cmp-sum b{color:#1f9b6c}
+  /* 每年多还卡 */
+  .yr-in{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px}
+  .yr-in .lab{font-size:12.5px;color:var(--muted-2)}
+  .yr-in input{width:84px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
+  .yr-seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}
+  .yr-seg button{padding:8px 11px;font-size:12px;background:transparent;border:0;color:var(--muted-2);cursor:pointer;font-family:inherit}
+  .yr-seg button.on{background:#3B2519;color:#fff;font-weight:600}
+  .yr-big{font-size:14.5px;line-height:1.6;margin:2px 0 12px;color:var(--text)}
+  .yr-big b{color:#1f9b6c;font-weight:700}
+  @media (max-width:600px){
+    .cmp-row,.stk-row{flex-wrap:wrap;gap:6px;padding:7px 0}
+    .cmp-row .cmp-lb,.stk-row .stk-lb{flex:0 0 100%;text-align:left;font-size:11px;white-space:normal;line-height:1.35}
+    .cmp-row .cmp-vl,.stk-row .stk-vl{flex:0 0 auto;min-width:74px;display:flex;align-items:baseline;justify-content:flex-end;gap:5px}
+    .cmp-row .cmp-vl b,.stk-row .stk-vl b{font-size:11.5px}
+    .cmp-row .cmp-vl span,.stk-row .stk-vl span{font-size:9.5px;white-space:nowrap}
+    .cmp-row .cmp-tr,.stk-row .stk-tr{height:20px}
+    .yr-in input{width:72px}
+  }
   .scatter-wrap{border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel-2);padding:8px 6px 2px}
   .scatter-wrap svg{display:block;width:100%;height:auto}
   .sx-label{font-size:10px;fill:var(--muted)}
@@ -1133,6 +1182,21 @@
         <div class="hint" id="mcHint"></div>
       </div>
     </details>
+    <details class="fold" id="foldYearly">
+      <summary><h2>每年多还一点会怎样</h2><span class="fs" id="fsYearly">—</span><span class="cv">▾</span></summary>
+      <div class="fbody">
+        <div class="yr-in">
+          <span class="lab">每年能拿出</span>
+          <input id="yrAmt" type="number" inputmode="decimal" min="0" max="2000" step="1" value="5" oninput="setYearlyAmt(this.value)">
+          <span class="lab">万 提前还</span>
+          <span class="yr-seg">
+            <button type="button" data-yrmode="shorten" class="on" onclick="setYearlyMode('shorten')">缩短期限</button>
+            <button type="button" data-yrmode="reduce" onclick="setYearlyMode('reduce')">降低月供</button>
+          </span>
+        </div>
+        <div id="yrBody"></div>
+      </div>
+    </details>
   </section>
 
   <!-- ============ 策略 ============ -->
@@ -1149,29 +1213,24 @@
   <section class="page" id="page-charts">
     <div class="params" id="params2"></div>
     <div class="card">
-      <div class="card-head"><h2>省息排行</h2><div class="line"></div><span class="act" id="chart1Unit">单位：元</span></div>
-      <div class="chart hbar" id="chartBars"></div>
-      <div class="legend">
-        <span><i style="background:var(--chart-keep)"></i>保持等额本息</span>
-        <span><i style="background:var(--chart-switch)"></i>改为等额本金</span>
-        <span><i style="background:var(--chart-rec)"></i>当前推荐</span>
+      <div class="card-head"><h2>一共能省多少利息</h2><div class="line"></div><span class="act" id="chart1Unit">条越长＝省得越多</span></div>
+      <div class="cmp-sum" id="chart1Sum">—</div>
+      <div class="cmp" id="chartBars"></div>
+      <div class="cmp-legend">
+        <span><i style="background:linear-gradient(90deg,#6c8cff,#8a7bff)"></i>方式不变</span>
+        <span><i style="background:linear-gradient(90deg,#3ddc97,#2bb98a)"></i>系统推荐</span>
       </div>
-      <div class="hint">标签里的「保」＝方式不变，「改」＝改为等额本金；点任意条形可查看对应明细。</div>
+      <div class="hint">每条都是跟「一分钱不提前还」比：条越长，省下的利息越多。点任意一行可以选中它。</div>
     </div>
     <div class="card">
-      <div class="card-head"><h2>月供 × 省息</h2><div class="line"></div><span class="act">越靠左上越划算</span></div>
-      <div class="scatter-wrap"><svg id="scatter" viewBox="0 0 360 250" role="img" aria-label="月供与省息散点图"></svg></div>
-      <div class="legend-inline">
-        <span><i style="background:var(--chart-keep)"></i>保持等额本息</span>
-        <span><i style="background:var(--chart-switch)"></i>改为等额本金</span>
-        <span><i style="background:var(--chart-rec)"></i>推荐</span>
-      </div>
-      <div class="hint">横轴是操作后月供，纵轴是省下的利息。点任意圆点可直接选中该策略。</div>
-    </div>
-    <div class="card">
-      <div class="card-head"><h2>期限对比</h2><div class="line"></div></div>
-      <div class="chart hbar" id="chartTerms"></div>
+      <div class="card-head"><h2>这笔钱要还到哪一年</h2><div class="line"></div><span class="act">斜纹＝已经还过去的</span></div>
+      <div class="stk" id="chartTerms"></div>
       <div class="hint" id="termHint"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>每月要还多少</h2><div class="line"></div></div>
+      <div class="cmp" id="chartCost"></div>
+      <div class="hint" id="costHint"></div>
     </div>
   </section>
 
@@ -1313,6 +1372,122 @@ function simPlan(P, ratePct, months, method, opt) {
     rows.push({ i, pay: pay + prepaid, princ, interest, prepaid, bal });
   }
   return { rows, interest: ti, months: rows.length };
+}
+
+function simYearly(P, ratePct, months, method, yearly, mode) {
+  const r = ratePct / 1200;
+  const end0 = Math.max(1, Math.round(months));
+  let bal = P, i = 0, end = end0, ti = 0, paid = 0;
+  const rows = [];
+  let payF = method === 'pn' ? null : pmt(P, ratePct, end);
+  let pf = method === 'pn' ? P / end : null;
+  while (i < end && bal > 0.01 && i < 1200) {
+    i++;
+    const interest = bal * r;
+    let princ = payF != null ? payF - interest : pf;
+    if (princ > bal) princ = bal;
+    if (princ < 0) princ = 0;
+    bal = Math.max(0, bal - princ);
+    let extra = 0;
+    if (yearly > 0 && (i - 1) % 12 === 0 && bal > 0.01) {
+      extra = Math.min(yearly, bal);
+      bal -= extra;
+      paid += extra;
+      if (bal > 0.01) {
+        if (mode === 'shorten') {
+          if (payF != null && payF > bal * r) {
+            if (r === 0) end = i + Math.max(1, Math.ceil(bal / payF));
+            else end = i + Math.max(1, Math.ceil(-Math.log(1 - r * bal / payF) / Math.log(1 + r) - 1e-9));
+          } else if (pf) {
+            end = i + Math.max(1, Math.ceil(bal / pf - 1e-9));
+          }
+        } else {
+          const remain = end - i;
+          if (remain > 0) {
+            if (payF != null) payF = pmt(bal, ratePct, remain);
+            else pf = bal / remain;
+          }
+        }
+      }
+    }
+    ti += interest;
+    rows.push({ i, pay: princ + interest + extra, interest, extra, bal });
+  }
+  return { interest: ti, months: rows.length, paid, rows };
+}
+
+let YR = { amt: 5, mode: 'shorten' };
+function setYearlyAmt(v) {
+  const n = parseFloat(v);
+  YR.amt = isNaN(n) ? 0 : Math.max(0, Math.min(2000, n));
+  renderYearly();
+}
+function setYearlyMode(m) {
+  YR.mode = m === 'reduce' ? 'reduce' : 'shorten';
+  document.querySelectorAll('.yr-seg button').forEach((b) => b.classList.toggle('on', b.dataset.yrmode === YR.mode));
+  renderYearly();
+}
+
+function renderYearly() {
+  const box = document.getElementById('yrBody');
+  const fsEl = document.getElementById('fsYearly');
+  if (!box || !fsEl) return;
+  const P = wan(S.principal), months = S.months, rate = S.rate;
+  const base = simPlan(P, rate, months, S.method, { at: 1, prepay: 0 });
+  base.monthly = S.method === 'pn' ? (P / months + P * rate / 1200) : pmt(P, rate, months);
+  const yr = wan(YR.amt);
+  const res = simYearly(P, rate, months, S.method, yr, YR.mode);
+  const save = Math.max(0, base.interest - res.interest);
+  const savedM = Math.max(0, base.months - res.months);
+
+  if (!(yr > 0)) {
+    fsEl.textContent = '填个金额试试';
+    box.innerHTML = '<div class="yr-big">在上面填「每年能多还多少万」，就能算出来。</div>';
+    return;
+  }
+  fsEl.textContent = '每年还 ' + fmt0(YR.amt) + ' 万，省息 ¥' + fmt0(save);
+
+  const y1 = Math.floor(savedM / 12), m1 = savedM % 12;
+  const leftYears = (res.months / 12).toFixed(1);
+  const endM = lastPayOf(res);
+  const bigTxt = YR.mode === 'shorten'
+    ? `每年多还 <b>${fmt0(YR.amt)} 万</b>，一共少付 <b>¥${fmt0(save)}</b> 利息，<b>${res.months} 期</b>就还清（现在要 ${base.months} 期），提前 <b>${y1 ? y1 + ' 年 ' : ''}${m1} 个月</b>。`
+    : (res.months < base.months
+      ? `每年多还 <b>${fmt0(YR.amt)} 万</b>，一共少付 <b>¥${fmt0(save)}</b> 利息；月供从 <b>¥${fmt0(base.monthly)}</b> 一路降到 <b>¥${fmt0(endM)}</b>，到第 <b>${res.months} 期</b>就把贷款还完了（原计划 ${base.months} 期）。`
+      : `每年多还 <b>${fmt0(YR.amt)} 万</b>，一共少付 <b>¥${fmt0(save)}</b> 利息，期数还是 ${base.months} 期，月供从 <b>¥${fmt0(base.monthly)}</b> 降到 <b>¥${fmt0(endM)}</b>。`);
+
+  const rowsBar = [
+    { k: '不额外还', v: base.interest, cls: '' },
+    { k: '每年还 ' + fmt0(YR.amt) + ' 万', v: res.interest, cls: 'rec' }
+  ];
+  const maxI = Math.max(base.interest, res.interest) || 1;
+  const bars = rowsBar.map((r) => `<div class="cmp-row ${r.cls}" style="cursor:default">
+      <div class="cmp-lb">${r.k}</div>
+      <div class="cmp-tr"><i style="width:${Math.max(1.5, r.v / maxI * 100).toFixed(1)}%"></i></div>
+      <div class="cmp-vl"><b>¥${fmt0(r.v)}</b><span>总共要付的利息</span></div>
+    </div>`).join('');
+
+  const maxT = Math.max(base.months, res.months) || 1;
+  const tbars = [
+    { k: '不额外还', v: base.months },
+    { k: '每年还 ' + fmt0(YR.amt) + ' 万', v: res.months }
+  ].map((r, idx) => `<div class="stk-row ${idx ? 'rec' : ''}" style="cursor:default">
+      <div class="stk-lb">${r.k}</div>
+      <div class="stk-tr"><i class="left" style="width:${(r.v / maxT * 100).toFixed(1)}%"></i></div>
+      <div class="stk-vl"><b>${r.v} 期</b><span>${(r.v / 12).toFixed(1)} 年</span></div>
+    </div>`).join('');
+
+  box.innerHTML = `<div class="yr-big">${bigTxt}</div>
+    <div class="cmp">${bars}</div>
+    <div class="stk" style="margin-top:6px">${tbars}</div>
+    <div class="hint" style="margin-top:10px">按「每年年初多还一笔、金额不变」估算，多还的钱先冲本金；假设利率 ${rate}% 全程不变、没有违约金。${YR.mode === 'shorten' ? '现在是「缩短期限」：月供不变，年限变短，省息最多。' : (res.months < base.months ? '现在是「降低月供」：月供一路下降，余额小于当年多还的钱时会直接结清（这里第 ' + res.months + ' 期结清）。' : '现在是「降低月供」：期数不变，每月压力变小。')}</div>`;
+}
+
+function lastPayOf(res) {
+  const rows = res.rows;
+  if (!rows.length) return 0;
+  const last = rows[rows.length - 1];
+  return Math.max(0, last.pay - (last.extra || 0));
 }
 
 /* ===================== 状态 ===================== */
@@ -1485,6 +1660,7 @@ function render() {
   renderParams(all, sel);
   renderStrategies(all, rec);
   renderCharts(all, rec, sel);
+  renderYearly();
   renderDetail(all, sel, rec);
   renderWorth(all, rec);
   const subEl = document.getElementById('subLine');
@@ -1575,33 +1751,79 @@ function renderStrategies(all, rec) {
 }
 function renderCharts(all, rec, sel) {
   const base = all.base;
-  const maxSave = Math.max.apply(null, all.list.map((c) => c.save)) || 1;
+  const mark = (c) => (c.switchTo ? ' · 改本金' : '');
   const rows = all.list.slice().sort((a, b) => b.save - a.save);
-  $('#chartBars').innerHTML = rows.map((c) => `
-    <div class="hbar-row ${c.switchTo ? 'sw' : ''} ${c.id === rec.id ? 'rec' : ''} ${c.id === selectedId ? 'sel' : ''}" data-chartid="${c.id}">
-      <div class="lb">${esc(c.short)}<span style="opacity:.65">·${c.switchTo ? '改' : '保'}</span></div>
-      <div class="tr"><i style="width:${Math.max(2, Math.round(c.save / maxSave * 100))}%"></i></div>
-      <div class="vl">¥${fmt0(c.save)}</div>
-    </div>`).join('');
+  const best = rows[0] || { save: 0, label: '' };
+  const maxSave = Math.max.apply(null, rows.map((c) => c.save)) || 1;
 
-  // 期限对比
-  const termRows = all.list.slice().sort((a, b) => a.months - b.months).slice(0, 5);
-  const maxM = Math.max.apply(null, all.list.map((c) => c.months)) || 1;
-  $('#chartTerms').innerHTML = `
-    <div class="hbar-row" style="cursor:default">
-      <div class="lb">现在</div>
-      <div class="tr"><i style="width:${Math.round(base.months / maxM * 100)}%;background:linear-gradient(90deg,var(--muted),#8A7B8F)"></i></div>
-      <div class="vl">${base.months} 期</div>
-    </div>` + termRows.map((c) => `
-    <div class="hbar-row ${c.switchTo ? 'sw' : ''} ${c.id === rec.id ? 'rec' : ''} ${c.id === selectedId ? 'sel' : ''}" data-chartid="${c.id}">
-      <div class="lb">${esc(c.short)}${c.switchTo ? '·改' : ''}</div>
-      <div class="tr"><i style="width:${Math.round(c.months / maxM * 100)}%"></i></div>
-      <div class="vl">${c.months} 期</div>
-    </div>`).join('');
-  $('#termHint').textContent = `期数最少的是「${all.list.slice().sort((a, b) => a.months - b.months)[0].label}」：${all.list.slice().sort((a, b) => a.months - b.months)[0].months} 期（少 ${base.months - all.list.slice().sort((a, b) => a.months - b.months)[0].months} 期）。`;
+  // 图1：省下的利息（0 基线，条越长省越多）
+  $('#chart1Sum').innerHTML = best.save > 0
+    ? `最省的是「${esc(best.label + mark(best))}」：少付 <b>¥${fmt0(best.save)}</b> 利息，相当于原来利息的 <b>${(best.save / (base.interest || 1) * 100).toFixed(0)}%</b>。`
+    : '现在所有做法算下来一样 —— 先把上面的「提前还款金额」填上，这里才比得出差别。';
+  $('#chartBars').innerHTML = rows.map((c) => {
+    const w = Math.max(1.5, c.save / maxSave * 100);
+    const gap = best.save - c.save;
+    return `<div class="cmp-row ${c.id === rec.id ? 'rec' : ''} ${c.id === selectedId ? 'sel' : ''}" data-chartid="${c.id}">
+      <div class="cmp-lb">${esc(c.label + mark(c))}</div>
+      <div class="cmp-tr"><i style="width:${w.toFixed(1)}%"></i></div>
+      <div class="cmp-vl"><b>¥${fmt0(c.save)}</b><span>${gap <= 0 ? '最省' : '少省 ¥' + fmt0(gap)}</span></div>
+    </div>`;
+  }).join('');
 
-  drawScatter(all, rec, sel);
+  // 图2：还要还多久（堆叠：已过去 + 还要还）
+  const byM = all.list.slice().sort((a, b) => a.months - b.months);
+  const seen = {};
+  const termRows = [];
+  byM.forEach((c) => { const k = String(c.months); if (!seen[k]) { seen[k] = 1; termRows.push(c); } });
+  const maxM = Math.max(base.months, 1);
+  const shortRows = termRows.filter((c) => c.months < base.months);
+  const list2 = [{ label: '现在这样还', months: base.months, id: null }].concat(shortRows.slice(0, 6));
+  $('#chartTerms').innerHTML = list2.map((c) => {
+    const isBase = c.id === null;
+    const past = isBase ? 0 : Math.min(all.at, c.months);
+    const left = Math.max(0, c.months - past);
+    const pPct = past / maxM * 100, lPct = left / maxM * 100;
+    const saveT = base.months - c.months;
+    return `<div class="stk-row ${c.id && c.id === rec.id ? 'rec' : ''} ${c.id && c.id === selectedId ? 'sel' : ''}" ${c.id ? `data-chartid="${c.id}"` : ''}>
+      <div class="stk-lb">${esc(c.label + mark(c))}</div>
+      <div class="stk-tr"><i class="past" style="width:${pPct.toFixed(1)}%"></i><i class="left" style="width:${lPct.toFixed(1)}%"></i></div>
+      <div class="stk-vl"><b>${c.months} 期</b><span>${isBase ? '基准' : (saveT > 0 ? '少 ' + saveT + ' 期' : '同期数')}</span></div>
+    </div>`;
+  }).join('');
+  $('#termHint').textContent = `还清最快的是「${termRows[0].label + mark(termRows[0])}」：${termRows[0].months} 期，比现在少 ${base.months - termRows[0].months} 期（约 ${((base.months - termRows[0].months) / 12).toFixed(1)} 年）。斜纹是已经还过去的期数。`;
+
+  // 图3：每月要还多少
+  const mRows = all.list.slice().sort((a, b) => b.monthly - a.monthly);
+  const maxMonthly = Math.max.apply(null, mRows.map((c) => c.monthly)) || 1;
+  $('#chartCost').innerHTML = mRows.map((c) => {
+    const d = c.monthly - base.monthly;
+    const flat = Math.abs(d) <= 20;
+    const tag = flat ? '和现在一样' : (d > 0 ? '每月多 ¥' + fmt0(d) : '每月少 ¥' + fmt0(-d));
+    return `<div class="cmp-row cost ${flat ? 'zero' : (d < 0 ? 'minus' : '')} ${c.id === rec.id ? 'rec' : ''} ${c.id === selectedId ? 'sel' : ''}" data-chartid="${c.id}">
+      <div class="cmp-lb">${esc(c.label + mark(c))}</div>
+      <div class="cmp-tr"><i style="width:${Math.max(1.5, c.monthly / maxMonthly * 100).toFixed(1)}%"></i></div>
+      <div class="cmp-vl"><b>¥${fmt0(c.monthly)}</b><span>${tag}</span></div>
+    </div>`;
+  }).join('');
+  const hi = mRows[0], lo = mRows[mRows.length - 1];
+  $('#costHint').textContent = `每月还钱最多的是「${hi.label + mark(hi)}」：¥${fmt0(hi.monthly)}；最少的是「${lo.label + mark(lo)}」：¥${fmt0(lo.monthly)}，你现在是 ¥${fmt0(base.monthly)}。显示「和现在一样」的那几行，是把钱拿去缩短年限、月供不动；带「改本金」的是等额本金，月供逐月递减，这里取提前还款后的第一期。`;
+
+  // 点击联动
+  ['#chartBars', '#chartTerms', '#chartCost'].forEach((s2) => {
+    const box = document.querySelector(s2);
+    if (!box) return;
+    box.querySelectorAll('[data-chartid]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.chartid;
+        if (!id) return;
+        selectStrategy(id);
+        const c = all.list.find((x) => x.id === id);
+        if (c) toast('已选中：' + c.label);
+      });
+    });
+  });
 }
+
 function drawScatter(all, rec, sel) {
   const svg = $('#scatter');
   const W = 360, H = 250, padL = 40, padR = 12, padT = 14, padB = 34;
