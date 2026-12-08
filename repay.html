@@ -71,6 +71,11 @@
   .seg-item.on{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 6px 16px rgba(108,140,255,.26)}
 
   .fields{display:grid;grid-template-columns:1fr;gap:16px}
+  .field.adv{display:none}
+  #loanCard.adv-open .field.adv{display:block}
+  .adv-btn{margin-left:10px;flex:0 0 auto;height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;transition:.15s}
+  .adv-btn:hover{color:var(--ink);border-color:var(--ink)}
+  #loanCard.adv-open .adv-btn{color:var(--ink);border-color:var(--ink)}
   @media (min-width:560px){ .fields{grid-template-columns:1fr 1fr;gap:16px 14px} }
   .lbl{font-size:12.5px;color:var(--muted);margin:0 2px 7px;display:flex;align-items:baseline;gap:6px}
   .lbl .tip{font-size:11px;opacity:.85}
@@ -1001,27 +1006,8 @@
 
   <!-- ============ 概览 ============ -->
   <section class="page on" id="page-overview">
-    <div class="card">
-      <div class="card-head"><h2>结论</h2><div class="line"></div></div>
-      <div class="verdict" id="verdict"></div>
-      <div class="kpis" id="kpis"></div>
-      <div class="warn hidden" id="warnBox"></div>
-      <div class="btns">
-        <button class="btn ghost compute" data-goto="charts">看详细对比 →</button>
-        <button class="btn ink" id="shotBtn">存成图片</button>
-      </div>
-      <div class="lbl" style="margin-top:16px">优先考虑</div>
-      <div class="seg" id="goalSeg">
-        <button class="seg-item" data-goal="interest">省息最多<small>期限缩短</small></button>
-        <button class="seg-item" data-goal="payment">月供最轻<small>压力最小</small></button>
-        <button class="seg-item on" data-goal="balanced">两者兼顾<small>推荐</small></button>
-      </div>
-      <div class="hint" id="goalHint"></div>
-    </div>
-
-
-    <div class="card">
-      <div class="card-head"><h2>你的贷款</h2><div class="line"></div></div>
+    <div class="card" id="loanCard">
+      <div class="card-head"><h2>你的贷款</h2><div class="line"></div><button type="button" class="adv-btn" id="advBtn" aria-expanded="false">更多设置 ▾</button></div>
       <div class="fields">
         <div class="field">
           <div class="lbl">剩余本金</div>
@@ -1059,14 +1045,14 @@
             <button class="q" data-rate="3.5">商贷 3.5%</button>
           </div>
         </div>
-        <div class="field">
+        <div class="field adv">
           <div class="lbl">贷款构成</div>
           <div class="seg" id="comboSeg">
             <button class="seg-item on" data-combo="0">单一贷款<small>纯公积金</small></button>
             <button class="seg-item" data-combo="1">组合贷<small>公积金+商贷</small></button>
           </div>
         </div>
-        <div class="field combo-only hidden">
+        <div class="field adv combo-only hidden">
           <div class="lbl">其中商贷本金</div>
           <div class="num">
             <button class="num-btn" data-target="comboP" data-step="-5">−</button>
@@ -1074,7 +1060,7 @@
             <button class="num-btn" data-target="comboP" data-step="5">＋</button>
           </div>
         </div>
-        <div class="field combo-only hidden">
+        <div class="field adv combo-only hidden">
           <div class="lbl">商贷年利率</div>
           <div class="num">
             <button class="num-btn" data-target="comboRate" data-step="-0.05">−</button>
@@ -1116,7 +1102,7 @@
             <button class="q" data-at="60">5 年后</button>
           </div>
         </div>
-        <div class="field">
+        <div class="field adv">
           <div class="lbl">违约金 / 手续费</div>
           <div class="num">
             <button class="num-btn" data-target="fee" data-step="-500">−</button>
@@ -1136,6 +1122,25 @@
 
     
 
+
+
+    <div class="card">
+      <div class="card-head"><h2>结论</h2><div class="line"></div></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="warn hidden" id="warnBox"></div>
+      <div class="btns">
+        <button class="btn ghost compute" data-goto="charts">看详细对比 →</button>
+        <button class="btn ink" id="shotBtn">存成图片</button>
+      </div>
+      <div class="lbl" style="margin-top:16px">优先考虑</div>
+      <div class="seg" id="goalSeg">
+        <button class="seg-item" data-goal="interest">省息最多<small>期限缩短</small></button>
+        <button class="seg-item" data-goal="payment">月供最轻<small>压力最小</small></button>
+        <button class="seg-item on" data-goal="balanced">两者兼顾<small>推荐</small></button>
+      </div>
+      <div class="hint" id="goalHint"></div>
+    </div>
 
 
     <details class="fold" id="foldWorth">
@@ -2436,6 +2441,22 @@ function toast(msg) {
   document.addEventListener('input', function(e){
     var id = e.target && e.target.id;
     if (id === 'principal' || id === 'rate' || id === 'months') renderMc();
+  });
+})();
+
+(function(){
+  var btn=document.getElementById('advBtn'), card=document.getElementById('loanCard');
+  if(!btn||!card) return;
+  function setOpen(on){
+    card.classList.toggle('adv-open', on);
+    btn.setAttribute('aria-expanded', String(on));
+    btn.textContent = on ? '收起设置 ▴' : '更多设置 ▾';
+  }
+  btn.addEventListener('click', function(){ setOpen(!card.classList.contains('adv-open')); });
+  var seg=document.getElementById('comboSeg');
+  if(seg) seg.addEventListener('click', function(e){
+    var t=e.target.closest ? e.target.closest('[data-combo="1"]') : null;
+    if(t) setOpen(true);
   });
 })();
 </script>
