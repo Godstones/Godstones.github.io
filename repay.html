@@ -99,7 +99,9 @@
 
   .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
   @media (min-width:520px){ .kpis{grid-template-columns:repeat(4,1fr)} }
-  .kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 12px}
+  .kpis.k3{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:559px){ .kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 12px;min-width:0}
   .kpi .k{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .kpi .v{font-size:clamp(16px,4.6vw,19px);font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .kpi .v small{font-size:10.5px;color:var(--muted);font-weight:500}
@@ -1082,7 +1084,7 @@
 
     <div class="card" id="methodCompare" style="grid-column:1/-1">
       <div class="card-head"><h2>等额本息 vs 等额本金</h2><div class="line"></div><span class="act">同额度 · 同期限 · 同利率</span></div>
-      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kpis k3">
         <div class="kpi"><div class="k">总利息（本息法）</div><div class="v" id="mcI1">—</div><div class="c">每月还款额固定</div></div>
         <div class="kpi good"><div class="k">总利息（本金法）</div><div class="v" id="mcI2">—</div><div class="c">前期还得多、逐月递减</div></div>
         <div class="kpi"><div class="k">利息差额</div><div class="v" id="mcDiff">—</div><div class="c">等额本金省下的部分</div></div>
@@ -1147,7 +1149,7 @@
         <div class="hero-v"><span class="cur">¥</span><span id="heroInt">0</span><span class="dec" id="heroDec">.00</span></div>
         <div class="hero-sub" id="heroSub"></div>
       </div>
-      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kpis k3">
         <div class="kpi"><div class="k">剩余期数</div><div class="v" id="statMonths">0</div><div class="c" id="statMonthsCap"></div></div>
         <div class="kpi"><div class="k">总利息</div><div class="v" id="statInterest">0</div><div class="c" id="statInterestCap"></div></div>
         <div class="kpi good" id="statSaveBox"><div class="k">省下利息</div><div class="v" id="statSave">0</div><div class="c" id="statSaveCap"></div></div>
